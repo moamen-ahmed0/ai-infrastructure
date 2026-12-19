@@ -15,6 +15,7 @@ A router that sends each conversation back to the server that already has its ca
 - [Steps](docs/steps.md): setup and how to run each step
 - [Diagrams](docs/diagrams.md): how the project works, in pictures
 - [New knowledge](docs/knowledge.md): new tools and ideas (llama.cpp)
+- [Results](docs/results.md): full results of every test
 
 ## Folders
 
@@ -29,7 +30,15 @@ results/    test output
 
 ## Results
 
-| | Round-robin | Cache-aware | Cache + load-aware |
+Round-robin, follow-up messages (turns 2–5), 10 users × 5 questions:
+
+| | RAM cache on | RAM cache off | Difference |
 | --- | --- | --- | --- |
-| Avg time to first token (ms) | | | |
-| Tokens processed | | | |
+| Avg TTFT | 487 ms | 1,122 ms | 2.3× slower without RAM |
+| p95 TTFT | 1,572 ms | 1,585 ms | About the same |
+| Tokens read | 27,087 | 74,934 | 2.8× more work without RAM |
+| Cache reuse | 64% | 0% | |
+
+**In short:** without the RAM cache, every follow-up re-reads the whole chat. With it, servers reuse old notes when a chat comes back to them, but only by luck. The slowest requests (p95) are the same either way.
+
+Full results with turn-by-turn tables: [docs/results.md](docs/results.md)

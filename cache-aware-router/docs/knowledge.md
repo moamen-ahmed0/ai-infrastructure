@@ -62,11 +62,26 @@ curl -s localhost:8081/completion \
 
 - `/completion`: continues raw text (quick tests). For chats, use `/v1/chat/completions` (OpenAI style; it formats messages the way the model was trained).
 - `"n_predict": 64`: write at most 64 tokens
-- `jq .timings`: show the speed numbers:
-  - `cache_n`: tokens reused from the notes (KV cache)
-  - `prompt_n`: tokens it had to read (reused ones aren't counted)
-  - `prompt_ms`: reading time ≈ TTFT
-  - `predicted_per_token_ms`: time per answer token ≈ TPOT
+- `jq .timings`: show the speed numbers (see the next section)
+
+### Reading the numbers
+
+| Part | Field | Meaning |
+| --- | --- | --- |
+| **Cache** | `cache_n` | Tokens reused from the notes (KV cache), so not read again |
+| **Prefill** (reading the prompt) | `prompt_n` | Tokens it had to read |
+| | `prompt_ms` | Reading time = **TTFT** (time to first token) |
+| | `prompt_per_token_ms` | Reading time per token |
+| | `prompt_per_second` | Reading speed |
+| **Decode** (writing the answer, one token at a time) | `predicted_n` | Tokens written (max = `n_predict`) |
+| | `predicted_ms` | Total writing time |
+| | `predicted_per_token_ms` | Time per written token = **TPOT** (time per output token) |
+| | `predicted_per_second` | Writing speed = **throughput** (tokens per second) |
+
+**Core formulas:**
+
+- **Total wait for an answer ≈ TTFT + tokens written × TPOT**
+- **Prompt size = `cache_n` + `prompt_n`.** Only `prompt_n` costs reading time; cached tokens are free.
 
 ### Why it matters for this project
 

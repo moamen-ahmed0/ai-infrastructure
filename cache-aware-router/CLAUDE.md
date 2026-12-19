@@ -25,5 +25,6 @@ Learning project: compare 3 ways to route chat requests to LLM servers: round-ro
 - Keep it simple. This is for learning: small scripts, few packages, clear names.
 - Add short comments that explain the AI infra idea behind the code (KV cache, prefill, load).
 - Write docs in short, simple English.
-- After a test run, update the results table in README.md.
+- After a test run, add the full numbers to `docs/results.md` and the short table in README.md.
+- Result files are named `step<N>-<router mode>-ram-<on|off>-<time>.csv`.
 - Stop only the servers you started, by their process ID.
