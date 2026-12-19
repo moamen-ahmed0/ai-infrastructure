@@ -1,0 +1,89 @@
+# Steps
+
+Run everything from the `llm-d-on-kind` folder.
+
+## Setup
+
+Docker Desktop must be running.
+
+```bash
+# llm-d's guide files (cloned outside this repo)
+git clone https://github.com/llm-d/llm-d.git ~/Desktop/projects/llm-d
+
+# Settings for every step: run this in every new terminal
+source scripts/env.sh
+```
+
+## 1. Create the cluster
+
+**Purpose:** a Kubernetes cluster on your Mac (kind = Kubernetes in Docker).
+
+```bash
+kind create cluster --name llm-d
+kubectl get nodes
+```
+
+## 2. Install the router
+
+**Purpose:** install the Inference Extension CRDs and the llm-d router (EPP + Envoy).
+
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api-inference-extension/${GAIE_URL}/v1-manifests.yaml
+kubectl create namespace ${NAMESPACE}
+
+helm install ${GUIDE_NAME} ${ROUTER_STANDALONE_CHART} \
+  -f ${ROUTER_BASE_VALUES} -f ${ROUTER_VALUES} -f ${SIM_VALUES} \
+  -n ${NAMESPACE} --version ${ROUTER_CHART_VERSION}
+```
+
+## 3. Start the model servers
+
+**Purpose:** 2 pods running the vLLM simulator.
+
+```bash
+kubectl apply -n ${NAMESPACE} -k ${REPO_ROOT}/guides/${GUIDE_NAME}/modelserver/${ACCELERATOR_TYPE}/${MODEL_SERVER}/${INFRA_PROVIDER}/
+kubectl get pods -n ${NAMESPACE}
+```
+
+## 4. Send a request
+
+**Purpose:** check the whole path works: router → model server.
+
+```bash
+kubectl run curl-test --rm -i --restart=Never --image=${CURL_TEST_IMAGE} -n ${NAMESPACE} \
+  --env="IP=$(kubectl get service ${GUIDE_NAME}-epp -n ${NAMESPACE} -o jsonpath='{.spec.clusterIP}')" --env="MODEL=${MODEL}" \
+  -- /bin/sh -c 'curl -sS -X POST "http://${IP}/v1/completions" -H "Content-Type: application/json" -d "{\"model\": \"${MODEL}\", \"prompt\": \"How are you today?\"}"'
+```
+
+## 5. llm-d router vs plain Service
+
+**Purpose:** send 10 requests with the same long beginning through each, and see which pods get them.
+
+```bash
+# through the llm-d router
+scripts/prefix-test.sh router
+scripts/pod-stats.sh
+
+# restart the model servers, so counters and caches start from zero
+kubectl rollout restart deployment ${DEPLOYMENT} -n ${NAMESPACE}
+kubectl rollout status deployment ${DEPLOYMENT} -n ${NAMESPACE}
+
+# through a plain Kubernetes Service
+kubectl expose deployment ${DEPLOYMENT} -n ${NAMESPACE} --name plain-service --port 8000
+scripts/prefix-test.sh service
+scripts/pod-stats.sh
+```
+
+## 6. Many chats
+
+**Purpose:** run a chat load test like project 1 (10 users × 5 questions) through both, and compare.
+
+Script to write: adapt `loadtest.py` from project 1. The simulator has no `timings`, so measure response time and read the pod metrics.
+
+## 7. Clean up
+
+**Purpose:** remove everything.
+
+```bash
+kind delete cluster --name llm-d
+```

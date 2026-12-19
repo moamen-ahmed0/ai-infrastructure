@@ -7,3 +7,4 @@ Hands-on projects for learning how LLMs are served: GPUs, KV cache, batching, ro
 | Project | What it shows |
 | --- | --- |
 | [cache-aware-router](cache-aware-router/) | Why round-robin is bad for LLMs, and a router that fixes it |
+| [llm-d-on-kind](llm-d-on-kind/) | The real llm-d router on Kubernetes (kind), with simulated GPUs (in progress) |
