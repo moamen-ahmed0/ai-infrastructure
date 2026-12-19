@@ -30,15 +30,15 @@ results/    test output
 
 ## Results
 
-Round-robin, follow-up messages (turns 2–5), 10 users × 5 questions:
+Follow-up messages (turns 2–5), 10 users × 5 questions:
 
-| | RAM cache on | RAM cache off | Difference |
+| | Round-robin, RAM cache off | Round-robin, RAM cache on | Cache-aware, RAM cache on |
 | --- | --- | --- | --- |
-| Avg TTFT | 487 ms | 1,122 ms | 2.3× slower without RAM |
-| p95 TTFT | 1,572 ms | 1,585 ms | About the same |
-| Tokens read | 27,087 | 74,934 | 2.8× more work without RAM |
-| Cache reuse | 64% | 0% | |
+| Avg TTFT | 1,122 ms | 487 ms | **59 ms** |
+| p95 TTFT | 1,585 ms | 1,572 ms | **61 ms** |
+| Tokens read | 74,934 | 27,087 | **630** |
+| Cache reuse | 0% | 64% | **99%** |
 
-**In short:** without the RAM cache, every follow-up re-reads the whole chat. With it, servers reuse old notes when a chat comes back to them, but only by luck. The slowest requests (p95) are the same either way.
+**In short:** round-robin makes servers re-read chats; the RAM cache saves some work, but only by luck. Cache-aware sends each chat back to its server: 43× less work and an 8× faster first token than round-robin, every time.
 
 Full results with turn-by-turn tables: [docs/results.md](docs/results.md)

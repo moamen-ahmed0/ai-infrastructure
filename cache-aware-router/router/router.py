@@ -3,19 +3,24 @@
 Every request comes in here, the router picks a server, forwards the
 request, and sends the answer back.
 
-Step 3: round-robin, the next server in turn.
+Modes:
+  round-robin   step 3: the next server in turn
+  cache-aware   step 4: send each chat back to the server that has its notes
 
-Run:  uv run router/router.py
+Run:  uv run router/router.py round-robin
+      uv run router/router.py cache-aware
 """
 
 import itertools
+import sys
 import threading
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PORT = 8080
-MODE = "round-robin"
+MODES = ["round-robin", "cache-aware"]
+MODE = sys.argv[1] if len(sys.argv) > 1 else "round-robin"
 SERVERS = [
     "http://127.0.0.1:8081",
     "http://127.0.0.1:8082",
@@ -24,16 +29,26 @@ SERVERS = [
 
 # Round-robin: an endless loop over the servers: 8081, 8082, 8083, 8081, ...
 turns = itertools.cycle(SERVERS)
-lock = threading.Lock()  # many requests arrive at once; only one may take a turn at a time
+
+# Cache-aware: remember which server each chat used, because that server has its notes (KV cache)
+chat_server = {}  # chat ID -> server
+
+lock = threading.Lock()  # many requests arrive at once; only one may pick at a time
 
 
 def pick_server(chat_id):
-    """Choose the server for this request.
-
-    Round-robin ignores chat_id: it doesn't know which server
-    already has this chat's notes (KV cache).
-    """
+    """Choose the server for this request."""
     with lock:
+        if MODE == "cache-aware":
+            # Follow-up: go back to the server that has this chat's notes
+            if chat_id in chat_server:
+                return chat_server[chat_id]
+            # New chat: next server in turn, and remember it
+            chat_server[chat_id] = next(turns)
+            return chat_server[chat_id]
+
+        # Round-robin: next server in turn. It ignores chat_id,
+        # so it doesn't know which server has this chat's notes.
         return next(turns)
 
 
@@ -68,5 +83,7 @@ class Router(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if MODE not in MODES:
+        sys.exit(f"Unknown mode '{MODE}'. Use one of: {', '.join(MODES)}")
     print(f"Router ({MODE}) on http://127.0.0.1:{PORT}")
     ThreadingHTTPServer(("127.0.0.1", PORT), Router).serve_forever()

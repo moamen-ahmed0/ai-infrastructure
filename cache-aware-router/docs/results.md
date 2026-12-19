@@ -100,7 +100,36 @@ Follow-ups (turns 2–5): avg TTFT **1,122 ms**, p95 **1,585 ms**, tokens read *
 
 ## Step 4: Cache-aware
 
-Not run yet.
+Same setup as step 3, with the router in cache-aware mode and the RAM cache on.
+
+File: `results/step4-cache-aware-ram-on-195724.csv`. Run time: 16 s.
+
+| Turn | `cache_n` | `prompt_n` | TTFT (ms) |
+| --- | --- | --- | --- |
+| 1 | 1 | 1,768 | 1,492 |
+| 2 | 1,779 | 15 | 78 |
+| 3 | 1,806 | 16 | 57 |
+| 4 | 1,885 | 16 | 53 |
+| 5 | 1,964 | 16 | 47 |
+
+Follow-ups (turns 2–5): avg TTFT **59 ms**, p95 **61 ms**, tokens read **630**, cache reuse **99%**.
+
+### Round-robin vs cache-aware (both with the RAM cache on)
+
+| | Round-robin | Cache-aware | Difference |
+| --- | --- | --- | --- |
+| Avg TTFT | 487 ms | 59 ms | 8× faster |
+| p95 TTFT | 1,572 ms | 61 ms | 26× faster |
+| Tokens read | 27,087 | 630 | 43× less work |
+| Cache reuse | 64% | 99% | |
+| Run time | 24 s | 16 s | |
+
+### What step 4 shows
+
+- **Each follow-up reads only about 16 tokens: the new question.** The previous answer is already in the notes, because the same server wrote it.
+- **No more luck.** p95 (61 ms) is about the same as the average (59 ms), so every follow-up is fast.
+- **Turn 1 is still slow (about 1.5 s).** A new chat has no notes anywhere; routing can't fix that.
+- **The whole run is faster (16 s vs 24 s).** Servers stop repeating work, so the GPU is free for new work.
 
 ## Step 5: Load-aware
 
