@@ -4,8 +4,8 @@ Learning repo for AI infrastructure. One folder per project. The owner is a begi
 
 ## Each project folder has
 
-- `README.md`: the problem, the fix, how to run it, results
-- `docs/steps.md`: the steps, each with its purpose and what you should see
+- `README.md`: the problem, the fix, links to the docs, results
+- `docs/steps.md`: setup, then the steps, each with its purpose and what you should see
 - `docs/knowledge.md`: new tools and ideas met in this project
 - `docs/diagrams.md`: Mermaid diagrams of how the project works
 - `CLAUDE.md`: notes for this project

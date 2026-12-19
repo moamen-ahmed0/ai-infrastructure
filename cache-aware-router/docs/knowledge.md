@@ -63,6 +63,7 @@ curl -s localhost:8081/completion \
 - `/completion`: continues raw text (quick tests). For chats, use `/v1/chat/completions` (OpenAI style; it formats messages the way the model was trained).
 - `"n_predict": 64`: write at most 64 tokens
 - `jq .timings`: show the speed numbers:
+  - `cache_n`: tokens reused from the notes (KV cache)
   - `prompt_n`: tokens it had to read (reused ones aren't counted)
   - `prompt_ms`: reading time ≈ TTFT
   - `predicted_per_token_ms`: time per answer token ≈ TPOT
@@ -76,6 +77,7 @@ If the next question starts with the same text, the server reuses its notes (KV 
 - On a Mac, Docker can't use the GPU, so run llama.cpp directly on the Mac.
 - llama.cpp is for Macs and small servers. **vLLM** is for big GPU servers, and it's what LLM-D uses.
 - On Kubernetes, llama-server runs in a pod. Add `--metrics` to get Prometheus metrics.
+- llama-server also saves older notes in RAM (`--cache-ram`, 8 GB by default). So sending a different prompt doesn't erase them; only a restart does.
 
 ### Summary
 

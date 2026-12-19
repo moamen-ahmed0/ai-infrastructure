@@ -12,6 +12,7 @@ Learning project: compare 3 ways to route chat requests to LLM servers: round-ro
 
 ## Code
 
+- `scripts/ask.sh`: sends one prompt to a server and prints its timings.
 - `router/router.py`: one proxy with 3 modes: `round-robin`, `cache-aware`, `load-aware`.
 - `loadtest/loadtest.py`: fake users chatting with the router. Saves one row per request to `results/` as CSV.
 - Measure with the `timings` field that `llama-server` returns:

@@ -1,94 +1,87 @@
 # Steps
 
-## 1. Short vs long prompt
+## Setup
 
-**Purpose:** learn the two parts of every LLM request: reading the prompt (prefill) and writing the answer (decode). Long prompts make the first word slow.
-
-Start one server:
+Run everything from the `cache-aware-router` folder.
 
 ```bash
+brew install llama.cpp
+
+# Start the server (keep this terminal open)
 llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port 8081 --parallel 1 -c 8192
 ```
 
-Send a short prompt:
+In a second terminal, use `scripts/ask.sh` to send prompts. It prints the speed numbers.
+
+After every server start, send one warm-up and ignore it. The first request is always slower.
 
 ```bash
-curl -s localhost:8081/completion \
-  -d '{"prompt": "What is Kubernetes?", "n_predict": 64}' | jq .timings
+scripts/ask.sh "Hi" > /dev/null
 ```
 
-Put about 1,500 words of text in `prompts/long.txt`, then send it:
+## 1. Short vs long prompt
+
+**Purpose:** learn the two parts of every request: reading the prompt (prefill) and writing the answer (decode).
 
 ```bash
-jq -n --rawfile p prompts/long.txt '{prompt: $p, n_predict: 64}' \
-  | curl -s localhost:8081/completion -d @- | jq .timings
+scripts/ask.sh "What is Kubernetes?"
+scripts/ask.sh --long
 ```
 
-Look at:
-- `prompt_ms`: time to read the prompt (time to first token)
-- `predicted_per_token_ms`: time per output token
-
-**You should see:** the long prompt takes much longer to read, but output tokens come at about the same speed.
+**You should see:** the long one has a much bigger `prompt_ms`. `predicted_per_token_ms` stays about the same.
 
 ## 2. See the cache
 
-**Purpose:** see that the server remembers work it already did (the KV cache), so a repeated prompt is almost free. This memory is what round-robin throws away.
+**Purpose:** see that the server remembers work it already did (the KV cache). This memory is what round-robin throws away.
 
-Send the long prompt with question A, then again with question B:
+Restart the server and warm it up, so its notes are empty. Sending another prompt is not enough: the server also keeps old notes in RAM. Then:
 
 ```bash
-jq -n --rawfile p prompts/long.txt '{prompt: ($p + "\nQuestion: What is a pod?"), n_predict: 64}' \
-  | curl -s localhost:8081/completion -d @- | jq .timings
-
-jq -n --rawfile p prompts/long.txt '{prompt: ($p + "\nQuestion: What is a node?"), n_predict: 64}' \
-  | curl -s localhost:8081/completion -d @- | jq .timings
+scripts/ask.sh --long "What is a pod?"    # A
+scripts/ask.sh --long "What is a node?"   # B
 ```
 
-Look at `prompt_n` (tokens it had to read) and `prompt_ms`.
-
-**You should see:** the second request reads only the new question, so it's much faster.
+**You should see:** B has a big `cache_n`, a tiny `prompt_n` and a tiny `prompt_ms`. It reads only the new question.
 
 ## 3. Round-robin
 
-**Purpose:** see the problem. When a chat moves to another server, its cache is lost and the whole conversation is read again.
+**Purpose:** see the problem with round-robin.
 
 Start 3 servers:
 
 ```bash
-llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port 8081 --parallel 1 -c 8192 &
-llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port 8082 --parallel 1 -c 8192 &
-llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port 8083 --parallel 1 -c 8192 &
+for port in 8081 8082 8083; do
+  llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port $port --parallel 1 -c 8192 &
+done
 ```
 
-Then:
-- Write `router/router.py`: sends each request to the next server in turn.
-- Write `loadtest/loadtest.py`: 10 users, each chatting 5 times, all starting with the same long prompt. Save the time to first token and `prompt_n` for each request in `results/`.
+Write:
+- `router/router.py`: sends each request to the next server in turn.
+- `loadtest/loadtest.py`: 10 users, 5 messages each, all starting with the long prompt. Saves the timings of every request to `results/`.
 
-**You should see:** follow-up messages go to servers without the chat's cache, so they're slow.
+**You should see:** follow-up messages have a small `cache_n` and a big `prompt_ms`.
 
 ## 4. Cache-aware
 
-**Purpose:** fix the problem by keeping each chat on the server that has its cache.
+**Purpose:** fix the problem.
 
-Change the router to send each chat to the server that handled it before. Run the load test again.
+Change the router to send each chat back to the server that handled it before. Run the load test again.
 
-**You should see:** fewer tokens read again, and faster replies.
+**You should see:** follow-up messages have a big `cache_n` and a small `prompt_ms`.
 
 ## 5. Load-aware
 
-**Purpose:** fix the new problem the fix creates: one server can get too busy while others sit idle. A good router balances cache and load, like LLM-D does.
+**Purpose:** don't let one server get too busy while others sit idle.
 
-Count how many requests each server is busy with. If the chat's server is too busy, send the request to the least busy one. Test with one very long request mixed with many short ones.
+If the chat's server is busy, send the request to the least busy one. Test with one very long request mixed with many short ones.
 
-**You should see:** with round-robin, short requests wait behind the long one. The load-aware router sends them to a free server.
+**You should see:** short requests don't wait behind the long one.
 
 ## 6. Compare
 
-**Purpose:** prove with real numbers which router is best.
+**Purpose:** prove with numbers which router is best.
 
-Fill in the results table in [README.md](../README.md).
-
-Stop the servers:
+Fill in the results table in [README.md](../README.md), then stop the servers:
 
 ```bash
 pkill llama-server
