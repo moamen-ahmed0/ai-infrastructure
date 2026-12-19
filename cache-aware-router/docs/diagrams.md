@@ -21,10 +21,9 @@ Prefill reads the question and saves notes. Decode writes the answer one token a
 ```mermaid
 flowchart LR
     Q["Question"] --> T["Tokenizer<br/>text → tokens"]
-    T --> P["Prefill<br/>read all tokens at once<br/>(sets TTFT)"]
-    P -- "saves notes" --> KV[("KV cache<br/>notes")]
-    KV -- "reads notes" --> D["Decode<br/>write 1 token at a time<br/>(sets TPOT)"]
-    D -- "adds notes for<br/>each new token" --> KV
+    T --> P["Prefill<br/>reads all tokens at once<br/>saves notes<br/>(sets TTFT)"]
+    P --> KV[("KV cache<br/>notes")]
+    KV <--> D["Decode<br/>writes 1 token at a time<br/>reads notes, adds notes<br/>for each new token<br/>(sets TPOT)"]
     D --> A["Answer"]
 ```
 
