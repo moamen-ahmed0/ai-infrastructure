@@ -10,6 +10,10 @@ Round-robin sends each request to the next server in turn. In a chat, the server
 
 A router that sends each conversation back to the server that already has its cache, and to a less busy server when that one is full.
 
+## New knowledge
+
+New tools and ideas in this project (llama.cpp): [KNOWLEDGE.md](KNOWLEDGE.md)
+
 ## Folders
 
 ```
