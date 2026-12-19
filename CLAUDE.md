@@ -5,13 +5,14 @@ Learning repo for AI infrastructure. One folder per project. The owner is a begi
 ## Each project folder has
 
 - `README.md`: the problem, the fix, how to run it, results
-- `STEPS.md`: the steps, each with its purpose and what you should see
-- `KNOWLEDGE.md`: new tools and ideas met in this project
+- `docs/steps.md`: the steps, each with its purpose and what you should see
+- `docs/knowledge.md`: new tools and ideas met in this project
+- `docs/diagrams.md`: Mermaid diagrams of how the project works
 - `CLAUDE.md`: notes for this project
 
 ## New knowledge rule
 
-When a project uses a tool or idea that no earlier project explained, add it to that project's `KNOWLEDGE.md`:
+When a project uses a tool or idea that no earlier project explained, add it to that project's `docs/knowledge.md`:
 
 - Explain it from scratch, for a beginner, in very simple words.
 - Keep it short (about one screen): what it is, its parts, how it works, the commands used, why it matters for the project.

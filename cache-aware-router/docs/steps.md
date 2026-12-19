@@ -86,7 +86,7 @@ Count how many requests each server is busy with. If the chat's server is too bu
 
 **Purpose:** prove with real numbers which router is best.
 
-Fill in the results table in [README.md](README.md).
+Fill in the results table in [README.md](../README.md).
 
 Stop the servers:
 

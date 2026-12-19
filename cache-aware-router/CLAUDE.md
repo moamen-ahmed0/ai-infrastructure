@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Learning project: compare 3 ways to route chat requests to LLM servers: round-robin, cache-aware and load-aware. Read [README.md](README.md) and [STEPS.md](STEPS.md) first.
+Learning project: compare 3 ways to route chat requests to LLM servers: round-robin, cache-aware and load-aware. Read [README.md](README.md) and [docs/steps.md](docs/steps.md) first.
 
 ## Setup
 

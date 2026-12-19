@@ -10,13 +10,18 @@ Round-robin sends each request to the next server in turn. In a chat, the server
 
 A router that sends each conversation back to the server that already has its cache, and to a less busy server when that one is full.
 
+## Diagrams
+
+How the project works, in pictures: [docs/diagrams.md](docs/diagrams.md)
+
 ## New knowledge
 
-New tools and ideas in this project (llama.cpp): [KNOWLEDGE.md](KNOWLEDGE.md)
+New tools and ideas in this project (llama.cpp): [docs/knowledge.md](docs/knowledge.md)
 
 ## Folders
 
 ```
+docs/       steps, new knowledge, diagrams
 router/     the router (round-robin, cache-aware, load-aware)
 loadtest/   fake users sending chats
 scripts/    start / stop the 3 model servers
@@ -35,7 +40,7 @@ llama-server -hf ggml-org/gemma-3-1b-it-GGUF --port 8081 --parallel 1 -c 8192
 
 ## Steps
 
-Details for each step: [STEPS.md](STEPS.md)
+Details for each step: [docs/steps.md](docs/steps.md)
 
 - [ ] 1. Measure a short vs a long prompt on one server
 - [ ] 2. Send the same prompt twice and see the cache make it faster
