@@ -66,6 +66,16 @@ uv run loadtest/loadtest.py
 
 **Purpose:** don't overload one server: use a free one when the chat's server is busy.
 
+```bash
+# the problem: cache-aware with one very long request
+uv run router/router.py cache-aware     # terminal 2
+uv run loadtest/loadtest.py --heavy     # terminal 3
+
+# the fix: load-aware (restart the router)
+uv run router/router.py load-aware      # terminal 2
+uv run loadtest/loadtest.py --heavy     # terminal 3
+```
+
 ## 6. Compare
 
 **Purpose:** compare the routers with numbers in [results.md](results.md).

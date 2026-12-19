@@ -1,19 +1,5 @@
 # Python
-.venv/
 __pycache__/
-*.pyc
-
-# Test output (the summary goes in README.md)
-results/*.csv
-
-# Logs
-*.log
-
-# Models (llama-server keeps them in its own cache, but just in case)
-*.gguf
-
-# Secrets
-.env
 
 # macOS
 .DS_Store

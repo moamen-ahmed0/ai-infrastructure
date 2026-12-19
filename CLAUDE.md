@@ -9,6 +9,7 @@ Learning repo for AI infrastructure. One folder per project. The owner is a begi
 - `docs/knowledge.md`: new tools and ideas met in this project
 - `docs/diagrams.md`: Mermaid diagrams of how the project works
 - `docs/results.md`: full results of every test
+- `docs/summary.md`: what the project taught, best practices, how real tools do it
 - `CLAUDE.md`: notes for this project
 
 ## New knowledge rule

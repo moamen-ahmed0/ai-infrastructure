@@ -82,20 +82,13 @@ Follow-ups (turns 2–5): avg TTFT **1,122 ms**, p95 **1,585 ms**, tokens read *
 | Tokens read | 27,087 | 74,934 | 2.8× more work without RAM |
 | Cache reuse | 64% | 0% | |
 
-### Earlier runs (CSV files not kept)
-
-| Run | RAM cache | Avg TTFT | p95 TTFT | Tokens read | Cache reuse |
-| --- | --- | --- | --- | --- | --- |
-| 1st round-robin | on | 519 ms | 1,220 ms | 35,017 | 53% |
-| 1st RAM-off | off | 861 ms | 1,223 ms | 74,934 | 0% |
-
 ### What step 3 shows
 
 - **Round-robin moves chats between servers,** so follow-ups often re-read the whole chat.
-- **With the RAM cache on, reuse is luck.** It was 53% in one run and 64% in another, because users' messages arrive in a different order each run and land on different servers.
-- **With the RAM cache off, reuse is 0% and the work is the same every run.** 74,934 tokens both times: `temperature: 0` gives the same answers.
+- **With the RAM cache on, reuse is luck.** It was 64% here and 53% in an earlier run, because users' messages arrive in a different order each run and land on different servers.
+- **With the RAM cache off, reuse is 0% and the work is the same every run.** An earlier RAM-off run also read exactly 74,934 tokens: `temperature: 0` gives the same answers.
 - **p95 is high either way.** Some follow-ups always land on a server without the notes.
-- **Times change between runs.** 861 vs 1,122 ms for exactly the same work. Compare tokens, or runs done close together.
+- **Times change between runs.** That earlier RAM-off run averaged 861 ms, against 1,122 ms here, for exactly the same work. Compare tokens, or runs done close together.
 - **Turn 1 is slower here (about 1,600 ms) than in step 2 (574 ms),** because 3 servers share one GPU.
 
 ## Step 4: Cache-aware
@@ -133,4 +126,36 @@ Follow-ups (turns 2–5): avg TTFT **59 ms**, p95 **61 ms**, tokens read **630**
 
 ## Step 5: Load-aware
 
-Not run yet.
+Same setup, plus one very long request (`--heavy`): user 1's first message asks for 1,500 tokens. It was run once with cache-aware (the problem) and once with load-aware (the fix). The heavy request itself is left out of the numbers.
+
+Files:
+- `results/step5-cache-aware-heavy-ram-on-200410.csv` (26 s)
+- `results/step5-load-aware-heavy-ram-on-200649.csv` (25 s)
+
+| | Step 4, no heavy request | Cache-aware + heavy | Load-aware + heavy |
+| --- | --- | --- | --- |
+| Heavy request on | | 8082 | 8081 |
+| Users sharing its server | | 7, 8 | none |
+| Chats that moved | | 0 | 0 |
+| Follow-up avg TTFT | 59 ms | 51 ms | 53 ms |
+| Cache reuse | 99% | 99% | 99% |
+| Response time avg | 2.9 s | 3.2 s | 3.4 s |
+| Response time p95 | 5.3 s | 4.9 s | 4.9 s |
+| Response time slowest | 6.1 s | **21.1 s** | **6.5 s** |
+
+Users per server:
+
+| Server | Cache-aware | Load-aware |
+| --- | --- | --- |
+| 8081 | 2, 4, 5, 9 | 1 (heavy) |
+| 8082 | 1 (heavy), 7, 8 | 2, 3, 6, 9, 10 |
+| 8083 | 3, 6, 10 | 4, 5, 7, 8 |
+
+### What step 5 shows
+
+- **Cache-aware put users 7 and 8 on the heavy request's server.** They waited about 20 s in line (21.1 s and 19.4 s).
+- **Load-aware gave every new chat the least busy server,** so the heavy request had a server to itself. The slowest wait dropped from 21.1 s to 6.5 s.
+- **No chat had to move,** so no notes were lost and cache reuse stayed at 99%. Moving only happens when a server gets too busy after a chat is already there.
+- **Trade-off:** the other 9 chats shared 2 servers, so the average wait went up a little (3.2 → 3.4 s).
+- **Server numbers looked perfect in both runs** (TTFT, cache reuse). Only response time, what users actually wait, showed the problem.
+- **p95 missed it as well.** Only 2 of 49 messages were stuck, so you have to look at the slowest.
