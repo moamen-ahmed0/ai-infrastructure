@@ -28,7 +28,24 @@ scripts/ask.sh "What is Kubernetes?"
 scripts/ask.sh --long
 ```
 
-**You should see:** the long one has a much bigger `prompt_ms`. `predicted_per_token_ms` stays about the same.
+**You should see:**
+
+| Part | Field | Meaning | Short vs long |
+| --- | --- | --- | --- |
+| **Cache** | `cache_n` | Tokens reused from the notes (KV cache), so not read again | About 0 for both |
+| **Prefill** (reading the prompt) | `prompt_n` | Tokens it had to read | About 5 vs 1,740 |
+| | `prompt_ms` | Reading time = **TTFT** (time to first token) | Much bigger for long |
+| | `prompt_per_token_ms` | Reading time per token | Smaller for long (it reads in parallel) |
+| | `prompt_per_second` | Reading speed | Much higher for long |
+| **Decode** (writing the answer, one token at a time) | `predicted_n` | Tokens written (max = `n_predict`, 64) | Up to 64 |
+| | `predicted_ms` | Total writing time | Depends on how many tokens it wrote |
+| | `predicted_per_token_ms` | Time per written token = **TPOT** (time per output token) | About the same |
+| | `predicted_per_second` | Writing speed = **throughput** (tokens per second) | About the same |
+
+**Core formulas:**
+
+- **Total wait for an answer ≈ TTFT + tokens written × TPOT**
+- **Prompt size = `cache_n` + `prompt_n`.** Only `prompt_n` costs reading time; cached tokens are free.
 
 ## 2. See the cache
 
