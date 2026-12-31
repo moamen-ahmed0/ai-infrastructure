@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="m2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="m16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="mdc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="m0d9488" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d9488"/></marker><marker id="md97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">Load-aware: how the router decides (step 5)</text>
+
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Use the server with the notes, unless it's too busy.</text>
+
+<path d="M190 235H236" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m2563eb)"/>
+<path d="M470 235H576" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m2563eb)"/>
+<path d="M840 235H956" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m16a34a)"/>
+<path d="M355 305V406" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m2563eb)"/>
+<path d="M710 305V406" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#md97706)"/>
+<rect x="40" y="185" width="150" height="100" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="115.0" y="230.42" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Message</text>
+<text x="115.0" y="258.41999999999996" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">from a chat</text>
+<rect x="240" y="165" width="230" height="140" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="355.0" y="217.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Known chat?</text>
+<text x="355.0" y="245.92" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">Did the router see</text>
+<text x="355.0" y="270.91999999999996" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">this chat before?</text>
+<rect x="580" y="165" width="260" height="140" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="710.0" y="217.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Server too busy?</text>
+<text x="710.0" y="245.92" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">512+ more tokens to write</text>
+<text x="710.0" y="270.91999999999996" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">than the least busy one</text>
+<rect x="960" y="165" width="200" height="140" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="1060.0" y="217.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Same server</text>
+<text x="1060.0" y="245.92" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">✓ reuses</text>
+<text x="1060.0" y="270.91999999999996" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">its notes</text>
+<rect x="225" y="410" width="260" height="110" rx="16" fill="#2563eb" stroke="#1d4ed8" stroke-width="2" filter="url(#shadow)"/>
+<text x="355.0" y="447.92" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Least busy server</text>
+<text x="355.0" y="475.92" font-size="17" font-weight="400" fill="#ffffff" text-anchor="middle">it's a new chat,</text>
+<text x="355.0" y="500.92" font-size="17" font-weight="400" fill="#ffffff" text-anchor="middle">so no notes yet</text>
+<rect x="565" y="410" width="290" height="110" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="710.0" y="447.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Move the chat</text>
+<text x="710.0" y="475.92" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">to the least busy server:</text>
+<text x="710.0" y="500.92" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">one re-read, but no waiting</text>
+<rect x="486" y="220" width="48" height="30" rx="15" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><text x="510" y="241" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">yes</text>
+<rect x="860" y="220" width="48" height="30" rx="15" fill="#16a34a" stroke="#ffffff" stroke-width="2"/><text x="884" y="241" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">no</text>
+<rect x="331" y="335" width="48" height="30" rx="15" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><text x="355" y="356" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">no</text>
+<rect x="686" y="335" width="48" height="30" rx="15" fill="#d97706" stroke="#ffffff" stroke-width="2"/><text x="710" y="356" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">yes</text>
+
+</svg>

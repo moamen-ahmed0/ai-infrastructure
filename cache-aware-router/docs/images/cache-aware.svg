@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 505" width="1200" height="505" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="m2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="m16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="mdc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="m0d9488" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d9488"/></marker><marker id="md97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1200" height="505" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">Cache-aware: the fix (step 4)</text>
+
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">The same chat always goes back to the server that has its notes.</text>
+
+<path d="M100 190V286" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m94a3b8)"/>
+<rect x="40" y="130" width="250" height="60" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="165.0" y="167.2" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Message 1</text>
+<text x="118" y="232" font-size="17" font-weight="600" fill="#475569" text-anchor="start">reads everything,</text>
+<text x="118" y="256" font-size="17" font-weight="600" fill="#475569" text-anchor="start">saves notes</text>
+<path d="M390 190V286" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m16a34a)"/>
+<rect x="330" y="130" width="250" height="60" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="455.0" y="167.2" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Message 2</text>
+<text x="408" y="232" font-size="17" font-weight="600" fill="#166534" text-anchor="start">✓ reads only</text>
+<text x="408" y="256" font-size="17" font-weight="600" fill="#166534" text-anchor="start">the new part</text>
+<path d="M680 190V286" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m16a34a)"/>
+<rect x="620" y="130" width="250" height="60" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="745.0" y="167.2" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Message 3</text>
+<text x="698" y="232" font-size="17" font-weight="600" fill="#166534" text-anchor="start">✓ reads only</text>
+<text x="698" y="256" font-size="17" font-weight="600" fill="#166534" text-anchor="start">the new part</text>
+<path d="M970 190V286" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m16a34a)"/>
+<rect x="910" y="130" width="250" height="60" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="1035.0" y="167.2" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Message 4</text>
+<text x="988" y="232" font-size="17" font-weight="600" fill="#166534" text-anchor="start">✓ reads only</text>
+<text x="988" y="256" font-size="17" font-weight="600" fill="#166534" text-anchor="start">the new part</text>
+<rect x="40" y="290" width="1120" height="100" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="600.0" y="335.42" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Server 1</text>
+<text x="600.0" y="363.42" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">has this chat's notes</text>
+<rect x="40" y="425" width="1120" height="46" rx="23" fill="#2563eb"/><text x="600" y="455" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">Follow-up messages: 630 tokens read, 99% found in cache</text>
+
+</svg>
