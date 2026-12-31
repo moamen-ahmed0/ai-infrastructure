@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1400" height="900" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">The way of one question (steps 6 and 7)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">The AI doesn't see the cluster. It asks for a tool, reads the text, and asks again if it needs more.</text>
+<path d="M130 205V880" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="30.0" y="120" width="200" height="85" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="130.0" y="170.4" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">You</text>
+<path d="M440 205V880" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="340.0" y="120" width="200" height="85" rx="16" fill="#2563eb" stroke="#1d4ed8" stroke-width="2" filter="url(#shadow)"/>
+<text x="440.0" y="157.9" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Claude Code</text>
+<text x="440.0" y="185.9" font-size="17" font-weight="400" fill="#dbeafe" text-anchor="middle">the AI</text>
+<path d="M820 205V880" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="720.0" y="120" width="200" height="85" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="820.0" y="157.9" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">MCP server</text>
+<text x="820.0" y="185.9" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">server.py</text>
+<path d="M1220 205V880" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 6"/>
+<rect x="1080.0" y="120" width="280" height="85" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#shadow)"/>
+<text x="1220.0" y="157.9" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Prometheus, Kubernetes</text>
+<text x="1220.0" y="185.9" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">in the cluster</text>
+<rect x="340" y="300" width="1010" height="205" rx="16" fill="#fffdf5" stroke="#fde68a" stroke-width="2"/>
+<text x="1336" y="326" font-size="16" font-weight="700" fill="#92400e" text-anchor="end">first tool</text>
+<rect x="340" y="525" width="1010" height="205" rx="16" fill="#faf8ff" stroke="#ddd6fe" stroke-width="2"/>
+<text x="1336" y="551" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="end">second tool</text>
+<path d="M134 262H432" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="285.0" y="248" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">Why is the line growing?</text>
+<circle cx="130" cy="262" r="17" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="130" y="268" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<path d="M444 365H812" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="630.0" y="351" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#0f172a" text-anchor="middle">query_prometheus(...waiting)</text>
+<circle cx="440" cy="365" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="371" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<path d="M824 385H1212" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="1020.0" y="371" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">how many wait?</text>
+<circle cx="820" cy="385" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text x="820" y="391" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<path d="M816 455H448" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="630.0" y="441" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">0, 0, 1, 3, 6, 8, 11</text>
+<text x="630.0" y="481" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">the line gets longer</text>
+<circle cx="820" cy="455" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text x="820" y="461" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M444 590H812" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#violet)"/>
+<text x="630.0" y="576" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#0f172a" text-anchor="middle">list_deployments()</text>
+<circle cx="440" cy="590" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="596" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<path d="M824 610H1212" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#violet)"/>
+<text x="1020.0" y="596" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">which pods do we want?</text>
+<circle cx="820" cy="610" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="820" y="616" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<path d="M816 680H448" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#violet)"/>
+<text x="630.0" y="666" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">1 pod, 4 at a time, no autoscaler</text>
+<text x="630.0" y="706" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">only 4 places, and nobody adds more</text>
+<circle cx="820" cy="680" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="820" y="686" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<path d="M436 800H138" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="285.0" y="786" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">One pod is not enough,</text>
+<circle cx="440" cy="800" r="17" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="440" y="806" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<text x="285" y="826" font-size="17" font-weight="400" fill="#0f172a" text-anchor="middle">and nothing adds pods.</text>
+<rect x="560" y="765" width="790" height="95" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="955" y="804" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">The AI chooses the tools by reading their descriptions.</text>
+<text x="955" y="834" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">It can use them in another order, or use more of them. The numbers here are an example.</text>
+</svg>

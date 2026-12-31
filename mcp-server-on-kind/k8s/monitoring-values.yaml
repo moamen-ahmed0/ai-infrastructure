@@ -1,0 +1,9 @@
+# Only Prometheus. No Grafana here: the AI assistant reads the numbers.
+alertmanager: {enabled: false}
+nodeExporter: {enabled: false}
+kubeStateMetrics: {enabled: false}
+grafana: {enabled: false}
+defaultRules: {create: false}
+prometheus:
+  prometheusSpec:
+    podMonitorSelectorNilUsesHelmValues: false   # also read our own PodMonitor

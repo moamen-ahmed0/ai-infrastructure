@@ -1,0 +1,41 @@
+# The MCP server in the cluster (step 10)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp-server
+  namespace: llm-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: mcp-server}
+  template:
+    metadata:
+      labels: {app: mcp-server}
+    spec:
+      serviceAccountName: mcp-reader      # the read-only user of step 4. Kubernetes gives its key to the pod
+      containers:
+        - name: mcp-server
+          image: mcp-server:v1            # built on the Mac, loaded with "kind load"
+          imagePullPolicy: Never          # don't look for it on the internet
+          ports:
+            - {name: http, containerPort: 8000}
+          readinessProbe:
+            tcpSocket: {port: http}
+            periodSeconds: 2
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+          resources:
+            requests: {cpu: 50m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+---
+# No login here, so keep it inside the cluster: no Ingress, no LoadBalancer
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp-server
+  namespace: llm-app
+spec:
+  selector: {app: mcp-server}
+  ports:
+    - {name: http, port: 8000, targetPort: http}

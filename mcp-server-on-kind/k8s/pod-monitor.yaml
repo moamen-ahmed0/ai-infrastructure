@@ -1,0 +1,10 @@
+# Tells Prometheus to read every model server pod, every 5 seconds
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: model-server
+spec:
+  selector:
+    matchLabels: {app: model-server}
+  podMetricsEndpoints:
+    - {port: http, path: /metrics, interval: 5s}

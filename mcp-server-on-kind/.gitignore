@@ -1,0 +1,2 @@
+# The key of the read-only user. Never push it.
+reader.kubeconfig

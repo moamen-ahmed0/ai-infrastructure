@@ -1,0 +1,38 @@
+# A user for the MCP server. It can look, but not change anything.
+
+# 1. Who: the user
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcp-reader
+  namespace: llm-app
+---
+# 2. What: the list of things it can do. Everything else is refused.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: read-only
+  namespace: llm-app        # only in this namespace
+rules:
+  - apiGroups: [""]
+    resources: [pods, events]
+    verbs: [get, list]      # no create, update, patch or delete
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list]
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    verbs: [get, list]
+---
+# 3. Connect them: this user gets this list
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: mcp-reader-read-only
+  namespace: llm-app
+subjects:
+  - {kind: ServiceAccount, name: mcp-reader, namespace: llm-app}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: read-only

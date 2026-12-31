@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 795" width="1400" height="795" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1400" height="795" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">Why the line grows (step 7)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">The pod answers 4 users at a time. From the fifth user on, everyone waits.</text>
+<rect x="40" y="120" width="1320" height="395" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="64" y="154" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="start">One new user every 10 seconds, and only one pod</text>
+<rect x="64" y="175" width="236" height="315" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="182" y="210" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">start</text>
+<text x="182" y="238" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">1 user</text>
+<rect x="102" y="255" width="160" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="182" y="281" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<circle cx="144.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="169.5" cy="307" r="9" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="194.5" cy="307" r="9" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="219.5" cy="307" r="9" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="182" y="362" font-size="16" font-weight="600" fill="#166534" text-anchor="middle">3 free places</text>
+<text x="182" y="470" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">nobody waits</text>
+<rect x="320" y="175" width="236" height="315" rx="16" fill="#ffffff" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="438" y="210" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">30 s</text>
+<text x="438" y="238" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">4 users</text>
+<rect x="358" y="255" width="160" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="438" y="281" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<circle cx="400.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="425.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="450.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="475.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="438" y="362" font-size="16" font-weight="600" fill="#166534" text-anchor="middle">full</text>
+<text x="438" y="470" font-size="18" font-weight="700" fill="#166534" text-anchor="middle">nobody waits</text>
+<rect x="576" y="175" width="236" height="315" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="694" y="210" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">40 s</text>
+<text x="694" y="238" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">5 users</text>
+<rect x="614" y="255" width="160" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="694" y="281" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<circle cx="656.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="681.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="706.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="731.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="694" y="362" font-size="16" font-weight="600" fill="#166534" text-anchor="middle">full</text>
+<circle cx="694.0" cy="388" r="8" fill="#d97706"/>
+<text x="694" y="470" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">1 waiting</text>
+<rect x="832" y="175" width="236" height="315" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="950" y="210" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">2 min</text>
+<text x="950" y="238" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">13 users</text>
+<rect x="870" y="255" width="160" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="950" y="281" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<circle cx="912.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="937.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="962.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="987.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="950" y="362" font-size="16" font-weight="600" fill="#166534" text-anchor="middle">full</text>
+<circle cx="866.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="890.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="914.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="938.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="962.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="986.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1010.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1034.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="866.0" cy="412" r="8" fill="#d97706"/>
+<text x="950" y="470" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">9 waiting</text>
+<rect x="1088" y="175" width="236" height="315" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="1206" y="210" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">3 min 10 s</text>
+<text x="1206" y="238" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">20 users</text>
+<rect x="1126" y="255" width="160" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="1206" y="281" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<circle cx="1168.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1193.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1218.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1243.5" cy="307" r="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="1206" y="362" font-size="16" font-weight="600" fill="#166534" text-anchor="middle">full</text>
+<circle cx="1122.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1146.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1170.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1194.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1218.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1242.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1266.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1290.0" cy="388" r="8" fill="#d97706"/>
+<circle cx="1122.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1146.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1170.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1194.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1218.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1242.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1266.0" cy="412" r="8" fill="#d97706"/>
+<circle cx="1290.0" cy="412" r="8" fill="#d97706"/>
+<text x="1206" y="470" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">16 waiting</text>
+<text x="40" y="560" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">What the AI has to find</text>
+<rect x="40" y="580" width="426" height="120" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="70" cy="610" r="17" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+<text x="70" y="616" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="270" y="618" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">The line gets longer</text>
+<text x="253" y="650" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#92400e" text-anchor="middle">query_prometheus</text>
+<text x="253" y="679" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">vllm:num_requests_waiting</text>
+<rect x="487" y="580" width="426" height="120" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="517" cy="610" r="17" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="517" y="616" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="717" y="618" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">Only 4 are answered at a time</text>
+<text x="700" y="650" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#166534" text-anchor="middle">query_prometheus</text>
+<text x="700" y="679" font-family="Menlo, Consolas, monospace" font-size="15" font-weight="400" fill="#475569" text-anchor="middle">vllm:num_requests_running</text>
+<rect x="934" y="580" width="426" height="120" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="964" cy="610" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="964" y="616" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="1164" y="618" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">1 pod, and no autoscaler</text>
+<text x="1147" y="650" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">list_deployments</text>
+<text x="1147" y="679" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">so nobody adds pods</text>
+<rect x="40" y="725" width="1320" height="44" rx="22" fill="#2563eb" stroke="none" stroke-width="2"/>
+<text x="700.0" y="754" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">The answer: users keep coming, one pod has only 4 places, and nothing adds pods</text>
+</svg>

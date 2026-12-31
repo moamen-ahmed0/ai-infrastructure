@@ -1,0 +1,10 @@
+# A change for the model server (step 8): 5 pods, and every new pod asks for a GPU.
+# The kind cluster has no GPU, so the new pods can't start.
+spec:
+  replicas: 5
+  template:
+    spec:
+      containers:
+        - name: model-server
+          resources:
+            limits: {nvidia.com/gpu: "1"}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cluster-reader": {
+      "command": "uv",
+      "args": ["run", "--script", "${CLAUDE_PROJECT_DIR:-.}/server.py"]
+    }
+  }
+}
