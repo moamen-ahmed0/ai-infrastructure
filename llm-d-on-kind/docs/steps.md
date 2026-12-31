@@ -4,6 +4,8 @@ Run everything from the `llm-d-on-kind` folder.
 
 ## Setup
 
+**Purpose:** get the files llm-d needs, and save the names and versions that every step uses, so you don't type them each time.
+
 Docker Desktop must be running.
 
 ```bash
