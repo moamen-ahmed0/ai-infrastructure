@@ -14,7 +14,7 @@ Commands: [Steps](docs/steps.md)
 
 - [ ] 1. Create the cluster
 - [ ] 2. Start one model server
-- [ ] 3. Install Prometheus and Grafana, and build a dashboard
+- [ ] 3. Install Prometheus and Grafana, and open the dashboard
 - [ ] 4. Run the load test with no scaling
 - [ ] 5. Scale on CPU
 - [ ] 6. Scale on requests with KEDA
@@ -38,6 +38,7 @@ k8s/        Kubernetes files
   model-server.yaml        step 2
   monitoring-values.yaml   step 3
   pod-monitor.yaml         step 3
+  dashboard.yaml           step 3
   scale-on-cpu.yaml        step 5
   scale-on-requests.yaml   step 6
 scripts/

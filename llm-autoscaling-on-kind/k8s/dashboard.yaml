@@ -1,0 +1,52 @@
+# The Grafana dashboard, as code. Grafana loads every ConfigMap that has the label below.
+# gridPos = place and size of a panel: x, y, width (24 = full page), height
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-autoscaling-dashboard
+  labels: {grafana_dashboard: "1"}
+data:
+  llm-autoscaling.json: |
+    {
+      "uid": "llm-autoscaling",
+      "title": "LLM autoscaling",
+      "refresh": "5s",
+      "time": {"from": "now-15m", "to": "now"},
+      "panels": [
+        {
+          "id": 1, "title": "Requests waiting", "type": "timeseries", "interval": "5s",
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "gridPos": {"x": 0, "y": 0, "w": 8, "h": 8},
+          "fieldConfig": {"defaults": {"min": 0, "decimals": 0}, "overrides": []},
+          "targets": [{"refId": "A", "legendFormat": "waiting", "expr": "sum(vllm:num_requests_waiting)"}]
+        },
+        {
+          "id": 2, "title": "Requests running", "type": "timeseries", "interval": "5s",
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "gridPos": {"x": 8, "y": 0, "w": 8, "h": 8},
+          "fieldConfig": {"defaults": {"min": 0, "decimals": 0}, "overrides": []},
+          "targets": [{"refId": "A", "legendFormat": "running", "expr": "sum(vllm:num_requests_running)"}]
+        },
+        {
+          "id": 3, "title": "Pods ready", "type": "timeseries", "interval": "5s",
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "gridPos": {"x": 16, "y": 0, "w": 8, "h": 8},
+          "fieldConfig": {"defaults": {"min": 0, "decimals": 0}, "overrides": []},
+          "targets": [{"refId": "A", "legendFormat": "pods", "expr": "kube_deployment_status_replicas_ready{deployment=\"model-server\"}"}]
+        },
+        {
+          "id": 4, "title": "CPU used (cores)", "type": "timeseries", "interval": "5s",
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+          "fieldConfig": {"defaults": {"min": 0}, "overrides": []},
+          "targets": [{"refId": "A", "legendFormat": "cpu", "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"llm-autoscaling\",container=\"model-server\"}[2m]))"}]
+        },
+        {
+          "id": 5, "title": "Average wait (seconds)", "type": "timeseries", "interval": "5s",
+          "datasource": {"type": "prometheus", "uid": "prometheus"},
+          "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+          "fieldConfig": {"defaults": {"min": 0, "unit": "s"}, "overrides": []},
+          "targets": [{"refId": "A", "legendFormat": "wait", "expr": "sum(rate(vllm:time_to_first_token_seconds_sum[1m])) / sum(rate(vllm:time_to_first_token_seconds_count[1m]))"}]
+        }
+      ]
+    }

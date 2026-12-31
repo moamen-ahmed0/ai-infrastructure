@@ -34,6 +34,7 @@ helm install monitoring kube-prometheus-stack \
   --repo https://prometheus-community.github.io/helm-charts --version 96.14.0 \
   -n monitoring --create-namespace -f k8s/monitoring-values.yaml
 kubectl apply -f k8s/pod-monitor.yaml
+kubectl apply -f k8s/dashboard.yaml
 kubectl get pods -n monitoring -w   # when all are Running, press Ctrl+C
 ```
 
@@ -43,7 +44,7 @@ Open Grafana. Run this in a second terminal and leave it open:
 kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
 ```
 
-Go to http://localhost:3000 (user `admin`, password `admin`) and make a dashboard with these panels:
+Go to http://localhost:3000/d/llm-autoscaling (user `admin`, password `admin`). The dashboard is already there, made from [k8s/dashboard.yaml](../k8s/dashboard.yaml), with these panels:
 
 | Panel | Query |
 | --- | --- |

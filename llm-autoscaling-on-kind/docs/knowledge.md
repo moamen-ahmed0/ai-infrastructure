@@ -25,6 +25,7 @@ Draws the numbers from Prometheus as charts. It doesn't collect anything itself.
 
 - **Panel:** one chart, made from one or more queries.
 - **Dashboard:** a page of panels.
+- **Dashboard as code:** the dashboard is a file, `k8s/dashboard.yaml`, not clicks in the browser. It's a ConfigMap with the label `grafana_dashboard: "1"`, and Grafana loads every ConfigMap with that label. A new cluster gets the same dashboard with one command.
 
 ## HPA (Horizontal Pod Autoscaler)
 
