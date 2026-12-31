@@ -49,4 +49,13 @@ results/    test output
 | Cache hit rate (questions 2 to 5) | **97%** | 75% |
 | Time to first token, average | **29 ms** | 52 ms |
 
-The router kept each chat on the pod that had its cache. Full numbers: [Results](docs/results.md).
+The router kept each chat on the pod that had its cache.
+
+One very long question keeps a pod busy while 9 users start chatting (step 7):
+
+| | llm-d router | Plain Service |
+| --- | --- | --- |
+| Messages sent to the busy pod | **0 of 23** | 14 of 21 |
+| Chats that stayed on one pod | **9 of 9** | 0 of 9 |
+
+The router sent every chat to the free pod. Full numbers: [Results](docs/results.md).

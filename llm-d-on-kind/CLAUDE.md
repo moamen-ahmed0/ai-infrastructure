@@ -16,8 +16,9 @@ Learning project: run the llm-d router on a local kind cluster with the vLLM sim
 - `scripts/env.sh`: settings for every step (`source` it).
 - `scripts/prefix-test.sh`: 10 requests with the same long start, through `router` or `service`.
 - `scripts/pod-stats.sh`: requests and prefix-cache numbers per model server pod.
-- `scripts/loadtest.sh`: 10 users x 5 questions, through `router` or `service` (runs `loadtest.py` in a pod).
+- `scripts/loadtest.sh`: 10 users x 5 questions, through `router` or `service` (runs `loadtest.py` in a pod). `--heavy` adds one very long question.
 - `k8s/`: our own Kubernetes files.
+- `docs/images/`: the diagrams in `docs/diagrams.md` (SVG).
 
 ## Rules
 

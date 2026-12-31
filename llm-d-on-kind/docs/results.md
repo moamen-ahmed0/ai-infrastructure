@@ -49,3 +49,23 @@ The answer was "Alas, poor Yorick!...". That's normal: the simulator returns rea
 - The times are simulated, so compare them with each other, not with a real GPU.
 
 Files: `results/step6-router-043235.csv` and `results/step6-service-043411.csv`.
+
+## Step 7: One very long question
+
+User 1 sent one question of 28,919 tokens, which kept a pod busy reading for about 1.8 s. Meanwhile, 9 users started chatting one by one, 5 questions each. The last 4 rows are only about these 9 chats.
+
+| | llm-d router | Plain Service |
+| --- | --- | --- |
+| Requests per pod | 1 / 45 | 29 / 17 |
+| Messages sent while the pod was busy | 23 | 21 |
+| **Of those, sent to the busy pod** | **0** | **14** |
+| Chats that stayed on one pod | 9 of 9 | 0 of 9 |
+| Cache hit rate, questions 2 to 5 | 97% | 73% |
+| Tokens read from scratch, questions 2 to 5 | 1,855 | 18,020 |
+| Time to first token, average | 31 ms | 55 ms |
+
+- **Router:** it saw that one pod was busy, and sent every chat to the free pod.
+- **Plain Service:** it doesn't see load, so 14 of 21 messages went to the busy pod.
+- **Side effect:** with the router, the chats stayed on the same pod afterwards (1 / 45), because their cache is there.
+
+Files: `results/step7-router-heavy-044537.csv` and `results/step7-service-heavy-044638.csv`.

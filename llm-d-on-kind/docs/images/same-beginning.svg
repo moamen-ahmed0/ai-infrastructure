@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="m2563eb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="m94a3b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="m16a34a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="mdc2626" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="m0d9488" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0d9488"/></marker><marker id="md97706" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1200" height="580" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">Same long beginning (step 5)</text>
+
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">10 requests that start with the same long text.</text>
+
+<rect x="40" y="120" width="545" height="430" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="68" y="158" font-size="21" font-weight="700" fill="#1d4ed8" text-anchor="start">llm-d router</text>
+<rect x="68" y="488" width="489" height="42" rx="21" fill="#2563eb"/><text x="312.5" y="516" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">89% found in cache</text>
+<rect x="68" y="270" width="170" height="100" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="153.0" y="315.42" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">10 requests</text>
+<text x="153.0" y="343.42" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">same long start</text>
+<path d="M238 300L341 235" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m2563eb)"/>
+<circle cx="289" cy="267.5" r="17" fill="#2563eb" stroke="#ffffff" stroke-width="2"/><text x="289" y="273.5" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<path d="M238 340L341 405" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m94a3b8)"/>
+<circle cx="289" cy="372.5" r="17" fill="#64748b" stroke="#ffffff" stroke-width="2"/><text x="289" y="378.5" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">0</text>
+<rect x="345" y="180" width="212" height="110" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="451.0" y="217.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<text x="451.0" y="245.92" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">reads the long</text>
+<text x="451.0" y="270.91999999999996" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">start once</text>
+<rect x="345" y="350" width="212" height="110" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="451.0" y="400.42" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 2</text>
+<text x="451.0" y="428.42" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">no requests</text>
+<rect x="615" y="120" width="545" height="430" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="643" y="158" font-size="21" font-weight="700" fill="#334155" text-anchor="start">Plain Service</text>
+<rect x="643" y="488" width="489" height="42" rx="21" fill="#64748b"/><text x="887.5" y="516" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">79% found in cache</text>
+<rect x="643" y="270" width="170" height="100" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="728.0" y="315.42" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">10 requests</text>
+<text x="728.0" y="343.42" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">same long start</text>
+<path d="M813 300L916 235" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m94a3b8)"/>
+<circle cx="864" cy="267.5" r="17" fill="#64748b" stroke="#ffffff" stroke-width="2"/><text x="864" y="273.5" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<path d="M813 340L916 405" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#m94a3b8)"/>
+<circle cx="864" cy="372.5" r="17" fill="#64748b" stroke="#ffffff" stroke-width="2"/><text x="864" y="378.5" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="920" y="180" width="212" height="110" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="1026.0" y="217.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 1</text>
+<text x="1026.0" y="245.92" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">reads the</text>
+<text x="1026.0" y="270.91999999999996" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">long start</text>
+<rect x="920" y="350" width="212" height="110" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="1026.0" y="387.92" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Pod 2</text>
+<text x="1026.0" y="415.92" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">reads the long</text>
+<text x="1026.0" y="440.92" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">start again</text>
+
+</svg>

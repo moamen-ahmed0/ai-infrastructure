@@ -92,7 +92,25 @@ scripts/loadtest.sh service
 
 Each run prints a summary and saves one row per request in `results/`.
 
-## 7. Clean up
+## 7. One very long question
+
+**Purpose:** keep one pod busy with a very long question, and see if the router sends the other chats to the free pod.
+
+`plain-service` from step 5 must exist. User 1 sends the long question, then 9 users start chatting while a pod is still reading it.
+
+```bash
+# through the llm-d router
+scripts/loadtest.sh router --heavy
+
+# through the plain Kubernetes Service
+scripts/loadtest.sh service --heavy
+```
+
+Look at `to the busy pod`: lower is better.
+
+In project 1 the long part was the **answer**. Here it's the **question**, because this router only counts the text a pod still has to read. It doesn't count long answers.
+
+## 8. Clean up
 
 **Purpose:** remove everything.
 
