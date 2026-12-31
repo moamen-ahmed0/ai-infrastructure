@@ -22,7 +22,7 @@ How it works:
 **Two ways to connect:**
 
 - **stdio:** the app starts the server on your computer, and they talk through its input and output. We use this one in steps 5 to 9. There is no port and no login.
-- **HTTP:** the server runs somewhere else, and many people can use it. It needs a login. We try it in step 10, without a login, because only you can reach it.
+- **HTTP:** the server runs somewhere else, and many people can use it. It needs a login. We try it in step 10, without a login, because the cluster is only on your Mac.
 
 `.mcp.json` tells Claude Code how to start the server. Claude Code reads it from the folder that you open.
 
