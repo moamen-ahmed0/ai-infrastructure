@@ -1,0 +1,16 @@
+# The usual way: add pods when the average CPU goes over 50%
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: scale-on-cpu
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: model-server}
+  minReplicas: 1
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 50}
+  behavior:
+    scaleDown: {stabilizationWindowSeconds: 60}

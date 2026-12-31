@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">How KEDA counts the pods (step 6)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Requests / 4, rounded up. Never less than 1 pod, never more than 6.</text>
+<rect x="40" y="125" width="1120" height="88" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="68" y="177" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">3 requests</text>
+<text x="270" y="177" font-size="20" font-weight="400" fill="#475569" text-anchor="start">3 / 4 = 0.75</text>
+<path d="M430 169H496" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="520" y="177" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">1 pod</text>
+<rect x="640" y="150" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="688" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="736" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="784" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="832" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="880" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1136" y="176" font-size="17" font-weight="400" fill="#475569" text-anchor="end">rounded up</text>
+<rect x="40" y="230" width="1120" height="88" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="68" y="282" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">10 requests</text>
+<text x="270" y="282" font-size="20" font-weight="400" fill="#475569" text-anchor="start">10 / 4 = 2.5</text>
+<path d="M430 274H496" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="520" y="282" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">3 pods</text>
+<rect x="640" y="255" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="688" y="255" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="736" y="255" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="784" y="255" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="832" y="255" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="880" y="255" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1136" y="281" font-size="17" font-weight="400" fill="#475569" text-anchor="end">rounded up</text>
+<rect x="40" y="335" width="1120" height="88" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="68" y="387" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">20 requests</text>
+<text x="270" y="387" font-size="20" font-weight="400" fill="#475569" text-anchor="start">20 / 4 = 5</text>
+<path d="M430 379H496" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="520" y="387" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">5 pods</text>
+<rect x="640" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="688" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="736" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="784" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="832" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="880" y="360" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1136" y="386" font-size="17" font-weight="400" fill="#475569" text-anchor="end">exact</text>
+<rect x="40" y="440" width="1120" height="88" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="68" y="492" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">40 requests</text>
+<text x="270" y="492" font-size="20" font-weight="400" fill="#475569" text-anchor="start">40 / 4 = 10</text>
+<path d="M430 484H496" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="520" y="492" font-size="22" font-weight="700" fill="#92400e" text-anchor="start">6 pods</text>
+<rect x="640" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="688" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="736" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="784" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="832" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="880" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="1136" y="491" font-size="17" font-weight="400" fill="#92400e" text-anchor="end">stops at the maximum</text>
+</svg>

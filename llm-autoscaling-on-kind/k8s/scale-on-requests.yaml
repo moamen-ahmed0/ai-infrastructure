@@ -1,0 +1,19 @@
+# Count the requests (waiting + running) and keep about 4 per pod: 20 requests / 4 = 5 pods
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: scale-on-requests
+spec:
+  scaleTargetRef: {name: model-server}
+  minReplicaCount: 1
+  maxReplicaCount: 6
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown: {stabilizationWindowSeconds: 60}
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://monitoring-kube-prometheus-prometheus.monitoring:9090
+        query: sum(vllm:num_requests_waiting) + sum(vllm:num_requests_running)
+        threshold: "4"

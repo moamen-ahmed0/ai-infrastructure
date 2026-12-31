@@ -1,0 +1,9 @@
+# Small setup for kind. The password is for this local cluster only.
+alertmanager: {enabled: false}
+nodeExporter: {enabled: false}
+defaultRules: {create: false}
+grafana:
+  adminPassword: admin
+prometheus:
+  prometheusSpec:
+    podMonitorSelectorNilUsesHelmValues: false   # also read our own PodMonitor

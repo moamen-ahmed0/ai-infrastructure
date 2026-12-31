@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">What each scaler looks at (steps 5 and 6)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">The same moment: 1 pod, 4 requests running and 16 waiting.</text>
+<rect x="40" y="120" width="545" height="410" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="68" y="158" font-size="21" font-weight="700" fill="#334155" text-anchor="start">Scale on CPU (HPA)</text>
+<rect x="615" y="120" width="545" height="410" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="643" y="158" font-size="21" font-weight="700" fill="#1d4ed8" text-anchor="start">Scale on requests (KEDA)</text>
+<rect x="68" y="185" width="489" height="85" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#shadow)"/>
+<text x="312.5" y="235.5" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Is the CPU over 50%?</text>
+<rect x="68" y="295" width="235" height="150" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+<text x="185" y="335" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">CPU</text>
+<text x="185" y="365" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">the only number it sees</text>
+<text x="185" y="410" font-size="30" font-weight="700" fill="#64748b" text-anchor="middle">?  %</text>
+<rect x="322" y="295" width="235" height="150" rx="16" fill="#ffffff" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5" filter="url(#shadow)"/>
+<text x="439" y="335" font-size="22" font-weight="700" fill="#991b1b" text-anchor="middle">16 waiting</text>
+<text x="439" y="365" font-size="17" font-weight="400" fill="#991b1b" text-anchor="middle">it can't see them</text>
+<circle cx="355" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="379" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="403" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="427" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="451" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="475" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="499" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="523" cy="395" r="8" fill="#fca5a5"/>
+<circle cx="355" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="379" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="403" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="427" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="451" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="475" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="499" cy="419" r="8" fill="#fca5a5"/>
+<circle cx="523" cy="419" r="8" fill="#fca5a5"/>
+<rect x="68" y="468" width="489" height="42" rx="21" fill="#64748b"/>
+<text x="312.5" y="496" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">Adds pods only if the CPU gets busy</text>
+<rect x="643" y="185" width="489" height="85" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="887.5" y="235.5" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">How many requests are there?</text>
+<rect x="643" y="295" width="235" height="150" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="760" y="335" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">4 running</text>
+<text x="760" y="365" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">counted</text>
+<circle cx="724" cy="405" r="8" fill="#16a34a"/>
+<circle cx="748" cy="405" r="8" fill="#16a34a"/>
+<circle cx="772" cy="405" r="8" fill="#16a34a"/>
+<circle cx="796" cy="405" r="8" fill="#16a34a"/>
+<rect x="897" y="295" width="235" height="150" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="1014" y="335" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">16 waiting</text>
+<text x="1014" y="365" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">counted</text>
+<circle cx="930" cy="395" r="8" fill="#16a34a"/>
+<circle cx="954" cy="395" r="8" fill="#16a34a"/>
+<circle cx="978" cy="395" r="8" fill="#16a34a"/>
+<circle cx="1002" cy="395" r="8" fill="#16a34a"/>
+<circle cx="1026" cy="395" r="8" fill="#16a34a"/>
+<circle cx="1050" cy="395" r="8" fill="#16a34a"/>
+<circle cx="1074" cy="395" r="8" fill="#16a34a"/>
+<circle cx="1098" cy="395" r="8" fill="#16a34a"/>
+<circle cx="930" cy="419" r="8" fill="#16a34a"/>
+<circle cx="954" cy="419" r="8" fill="#16a34a"/>
+<circle cx="978" cy="419" r="8" fill="#16a34a"/>
+<circle cx="1002" cy="419" r="8" fill="#16a34a"/>
+<circle cx="1026" cy="419" r="8" fill="#16a34a"/>
+<circle cx="1050" cy="419" r="8" fill="#16a34a"/>
+<circle cx="1074" cy="419" r="8" fill="#16a34a"/>
+<circle cx="1098" cy="419" r="8" fill="#16a34a"/>
+<rect x="643" y="468" width="489" height="42" rx="21" fill="#2563eb"/>
+<text x="887.5" y="496" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">20 requests / 4 per pod = 5 pods</text>
+</svg>
