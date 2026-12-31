@@ -78,9 +78,19 @@ scripts/pod-stats.sh
 
 ## 6. Many chats
 
-**Purpose:** run a chat load test like project 1 (10 users × 5 questions) through both, and compare.
+**Purpose:** 10 users chat at the same time, 5 questions each, like in project 1. See if each chat stays on the pod that has its cache.
 
-Script to write: adapt `loadtest.py` from project 1. The simulator has no `timings`, so measure response time and read the pod metrics.
+`plain-service` from step 5 must exist. No restart needed: every run uses new chats.
+
+```bash
+# through the llm-d router
+scripts/loadtest.sh router
+
+# through the plain Kubernetes Service
+scripts/loadtest.sh service
+```
+
+Each run prints a summary and saves one row per request in `results/`.
 
 ## 7. Clean up
 

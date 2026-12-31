@@ -32,4 +32,21 @@ results/    test output
 
 ## Results
 
-Not run yet.
+10 requests with the same long beginning (step 5):
+
+| | llm-d router | Plain Service |
+| --- | --- | --- |
+| Requests per pod | 10 / 0 | 6 / 4 |
+| Cache hit rate | **89%** | 79% |
+| Tokens read from scratch | 1,826 | 3,522 |
+
+10 users chatting at the same time, 5 questions each (step 6):
+
+| | llm-d router | Plain Service |
+| --- | --- | --- |
+| Requests per pod | 25 / 25 | 25 / 25 |
+| Chats that stayed on one pod | **10 of 10** | 1 of 10 |
+| Cache hit rate (questions 2 to 5) | **97%** | 75% |
+| Time to first token, average | **29 ms** | 52 ms |
+
+The router kept each chat on the pod that had its cache. Full numbers: [Results](docs/results.md).
