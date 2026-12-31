@@ -21,7 +21,7 @@ Commands: [Steps](docs/steps.md)
 - [x] 7. Slow start (cold start)
 - [x] 8. Put the llm-d router in front
 - [x] 9. Compare the results
-- [ ] 10. Clean up
+- [x] 10. Clean up
 
 ## Docs
 
