@@ -1,8 +1,8 @@
 # Steps
 
-Start Docker Desktop, and run everything from the `llm-autoscaling-on-kind` folder.
+Start Docker Desktop. Run everything from the `llm-autoscaling-on-kind` folder.
 
-Pictures: [Diagrams](diagrams.md) · New words: [New knowledge](knowledge.md)
+Help: [Diagrams](diagrams.md) · [New knowledge](knowledge.md)
 
 ## 1. Create the cluster
 
@@ -16,18 +16,16 @@ kubectl config set-context --current --namespace=llm-autoscaling
 
 ## 2. Start one model server
 
-**Purpose:** one fake LLM server that answers 4 requests at a time.
+**Purpose:** one fake LLM server. It answers 4 requests at a time.
 
 ```bash
 kubectl apply -f k8s/model-server.yaml
 kubectl rollout status deployment model-server
 ```
 
-**You should see:** `successfully rolled out`
-
 ## 3. Install Prometheus and Grafana
 
-**Purpose:** see what happens inside, in charts.
+**Purpose:** see what happens, in charts.
 
 ```bash
 helm install monitoring kube-prometheus-stack \
@@ -38,27 +36,19 @@ kubectl apply -f k8s/dashboard.yaml
 kubectl get pods -n monitoring -w   # when all are Running, press Ctrl+C
 ```
 
-Open Grafana. Run this in a second terminal and leave it open:
+In a second terminal, and leave it open:
 
 ```bash
 kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
 ```
 
-Go to http://localhost:3000/d/llm-autoscaling (user `admin`, password `admin`). The dashboard is already there, made from [k8s/dashboard.yaml](../k8s/dashboard.yaml), with these panels:
+Open http://localhost:3000/d/llm-autoscaling (user `admin`, password `admin`).
 
-| Panel | Query |
-| --- | --- |
-| Requests waiting | `sum(vllm:num_requests_waiting)` |
-| Requests running | `sum(vllm:num_requests_running)` |
-| Pods ready | `kube_deployment_status_replicas_ready{deployment="model-server"}` |
-| CPU used | `sum(rate(container_cpu_usage_seconds_total{namespace="llm-autoscaling",container="model-server"}[2m]))` |
-| Average wait | `sum(rate(vllm:time_to_first_token_seconds_sum[1m])) / sum(rate(vllm:time_to_first_token_seconds_count[1m]))` |
-
-**You should see:** 1 pod ready, 0 waiting, 0 running. Average wait is empty until the first test.
+**You should see:** 5 charts: requests waiting, requests running, pods ready, CPU used and average wait. The last one is empty until the first test.
 
 ## 4. Test with no scaling
 
-**Purpose:** see how long 20 users wait with only one pod.
+**Purpose:** 20 users, only one pod.
 
 ```bash
 scripts/load.sh step4-no-scaling
@@ -73,62 +63,99 @@ After every test, write the numbers in the README table.
 **Purpose:** try the usual Kubernetes way.
 
 ```bash
-# kind needs this to read the CPU
+# lets Kubernetes read the CPU
 helm install metrics-server metrics-server \
   --repo https://kubernetes-sigs.github.io/metrics-server/ --version 3.14.0 \
   -n kube-system --set 'args={--kubelet-insecure-tls}'
 
+# scale on CPU
 kubectl apply -f k8s/scale-on-cpu.yaml
-kubectl get hpa   # repeat until TARGETS shows a number, not <unknown>
+kubectl get hpa   # repeat until TARGETS shows a number
 
+# test
 scripts/load.sh step5-cpu
 ```
 
-**You should see:** 16 still waiting and no new pod, because the CPU stays low.
+**You should see:** still 16 waiting and 1 pod, because the CPU stays low.
 
 ## 6. Scale on requests
 
-**Purpose:** let KEDA count the requests: 1 pod for every 4.
+**Purpose:** KEDA counts the requests and wants 1 pod for every 4.
 
 ```bash
 # stop scaling on CPU
 kubectl delete -f k8s/scale-on-cpu.yaml
 
+# install KEDA
 helm install keda keda --repo https://kedacore.github.io/charts --version 2.21.2 \
   -n keda --create-namespace --wait
+
+# scale on requests
 kubectl apply -f k8s/scale-on-requests.yaml
 kubectl get scaledobject   # repeat until READY is True
 
+# test
 scripts/load.sh step6-requests
 ```
 
-**You should see:** 1 pod becomes 5, and the line gets much shorter. About a minute after the test, it goes back to 1.
+**You should see:** 5 or 6 pods, and a much shorter line. About a minute after the test, it's 1 pod again.
 
 ## 7. Slow start
 
-**Purpose:** a real model takes time to load. Make new pods wait 30 seconds, and see what users feel.
+**Purpose:** a real model takes time to load, so make new pods wait 30 seconds.
 
 ```bash
 kubectl get deployment model-server   # repeat until there is only 1 pod
 
+# add the 30 seconds (run it only once)
 kubectl patch deployment model-server --type json \
   -p '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--startup-duration=30s"}]'
 kubectl rollout status deployment model-server
 
+# test
 scripts/load.sh step7-slow-start
 ```
 
-**You should see:** 5 pods again, but the first new one is ready about 30 seconds later, so users wait longer than in step 6.
+**You should see:** 5 or 6 pods again, but they are ready later, so users wait longer.
 
-## 8. Compare
+**The lesson:** KEDA wasn't slow. It asked for 5 pods after about 5 seconds, but the pods needed about 35 seconds to start and load. A real model can take minutes, so real teams often keep a spare pod running or make loading faster.
+
+## 8. Put the llm-d router in front
+
+**Purpose:** help the users who are already in line. They wait in the router, and it sends each one to a pod with a free place.
+
+```bash
+# back to a fast start
+kubectl apply -f k8s/model-server.yaml
+kubectl rollout status deployment model-server
+
+# install the router
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api-inference-extension/releases/download/v1.6.2/v1-manifests.yaml
+helm install router oci://ghcr.io/llm-d/charts/llm-d-router-standalone --version v1.1.0 \
+  -f k8s/router-values.yaml
+kubectl rollout status deployment router-epp
+
+# scale on the router's numbers
+kubectl delete -f k8s/scale-on-requests.yaml
+kubectl apply -f k8s/scale-on-router.yaml
+kubectl get scaledobject   # repeat until READY is True
+
+# test
+scripts/load.sh step8-router router
+```
+
+**You should see:** the line is in the router, not in the pods. Compare the slowest answer with step 6.
+
+## 9. Compare
 
 **Purpose:** look at your README table and answer:
 
 - Why did CPU scaling add no pods?
 - How much faster was scaling on requests?
 - How much did the slow start cost?
+- Did the router help the users who were already in line?
 
-## 9. Clean up
+## 10. Clean up
 
 **Purpose:** remove everything.
 

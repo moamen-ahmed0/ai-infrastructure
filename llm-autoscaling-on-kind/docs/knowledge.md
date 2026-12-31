@@ -1,6 +1,6 @@
 # New knowledge
 
-New tools and ideas in this project, explained simply. (The vLLM simulator, kind and Helm are explained in [llm-d-on-kind](../../llm-d-on-kind/docs/knowledge.md).)
+New tools and ideas in this project, explained simply. (The llm-d router, the vLLM simulator, kind and Helm are explained in [llm-d-on-kind](../../llm-d-on-kind/docs/knowledge.md).)
 
 ## Autoscaling
 
@@ -60,10 +60,24 @@ The time from "we need a new pod" to "the pod can answer". For a real LLM it can
 
 In this project, `--startup-duration=30s` makes the simulator pretend to load a model.
 
+## Flow control
+
+The llm-d router keeps the line **itself**, instead of sending every request to a pod right away. It's a setting in the router, off by default.
+
+Like a bank with one line for all the counters: when a new counter opens, the next person in line goes there. With a plain Service, you pick a counter when you walk in, and you're stuck in its line.
+
+- **Free place:** the router counts how many requests it sent to each pod. `maxConcurrency: 4` means a pod with 4 is full.
+- **All pods full?** The request waits in the router. The first to arrive is the first to go.
+- **A new pod is ready?** It has 4 free places, so 4 users from the line go there at once.
+- **KEDA** now asks the router: waiting in the router + already sent to a pod. One router counts everything, so no user is counted twice.
+- **The limit:** a request waits 60 seconds at most, then it fails. With a real model that loads for minutes, set `defaultRequestTTL` higher.
+
 ## Metrics to watch
 
 - `vllm:num_requests_waiting`: requests in line
 - `vllm:num_requests_running`: requests being answered now
+- `llm_d_epp_flow_control_queue_size`: requests in line in the router
+- `llm_d_epp_request_running`: requests the router already sent to a pod
 - `vllm:time_to_first_token_seconds`: how long until the first word, including the wait in line
 - **p95:** 95 of 100 requests were faster than this. It shows the slow ones, which an average hides. Prometheus only **estimates** it, so we chart the average, which is exact.
 
@@ -71,4 +85,4 @@ In this project, `--startup-duration=30s` makes the simulator pretend to load a 
 
 - **Prometheus** collects the numbers, **Grafana** draws them, and **KEDA** uses them to choose the number of pods.
 - For LLMs, scale on the **requests** (waiting + running), because CPU doesn't show the line.
-- A new pod helps only when its model is loaded, so **cold start** decides how long users wait.
+- A new pod helps only when its model is loaded, so **cold start** decides how long users wait. With **flow control**, it can also help users already in line.

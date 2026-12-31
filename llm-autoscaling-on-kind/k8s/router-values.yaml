@@ -1,0 +1,44 @@
+# Settings for the llm-d router (Helm chart llm-d-router-standalone).
+# The router keeps the line itself (flow control) and gives each pod 4 requests at most.
+router:
+  modelServers:
+    matchLabels: {app: model-server}   # which pods the router can use
+
+  epp:
+    pluginsConfigFile: flow-control.yaml
+    pluginsCustomConfig:
+      flow-control.yaml: |
+        apiVersion: llm-d.ai/v1
+        kind: EndpointPickerConfig
+        featureGates: [flowControl]        # keep the line in the router
+        plugins:
+        - type: concurrency-detector       # "is there a free place?"
+          parameters:
+            maxConcurrency: 4              # same as --max-num-seqs in model-server.yaml
+        - type: active-request-scorer      # prefer the pod with the fewest requests
+        schedulingProfiles:
+        - name: default
+          plugins:
+          - pluginRef: concurrency-detector
+          - pluginRef: active-request-scorer
+        flowControl:
+          saturationDetector:
+            pluginRef: concurrency-detector
+    # small sizes for kind
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: 500m, memory: 512Mi}
+
+  proxy:
+    args: [--service-node, envoy-sidecar, --log-level, warn, --concurrency, "2", -c, /etc/envoy/envoy.yaml]
+    resources:
+      requests: {cpu: 100m, memory: 128Mi}
+      limits: {cpu: 500m, memory: 256Mi}
+
+  # let Prometheus read the router every 5 seconds
+  monitoring:
+    interval: 5s
+    prometheus:
+      enabled: true
+      auth: {enabled: false}
+      extraLabels: {release: monitoring}   # our Prometheus only reads monitors with this label

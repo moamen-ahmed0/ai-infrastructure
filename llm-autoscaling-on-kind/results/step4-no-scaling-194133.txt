@@ -1,0 +1,6 @@
+test: step4-no-scaling
+questions answered: 128 (failed: 0)
+average answer time: 15.4 s
+slowest answer: 16.5 s
+pods: 1 at the start, 1 at most
+first new pod ready after: no new pod

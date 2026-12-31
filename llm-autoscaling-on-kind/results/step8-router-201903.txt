@@ -1,0 +1,6 @@
+test: step8-router
+questions answered: 528 (failed: 0)
+average answer time: 3.5 s
+slowest answer: 10.4 s
+pods: 1 at the start, 5 at most
+first new pod ready after: 9 s

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Learning project: autoscale simulated LLM servers on a local kind cluster, first on CPU, then on the number of requests with KEDA. Read [README.md](README.md) and [docs/steps.md](docs/steps.md) first.
+Learning project: autoscale simulated LLM servers on a local kind cluster, first on CPU, then on the number of requests with KEDA, then with the llm-d router in front. Read [README.md](README.md) and [docs/steps.md](docs/steps.md) first.
 
 ## Setup
 

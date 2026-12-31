@@ -1,0 +1,6 @@
+test: step6-requests
+questions answered: 426 (failed: 0)
+average answer time: 4.3 s
+slowest answer: 16.3 s
+pods: 1 at the start, 6 at most
+first new pod ready after: 7 s

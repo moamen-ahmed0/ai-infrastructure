@@ -1,54 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
 <defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
-<rect width="1200" height="560" fill="#ffffff"/>
-<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">How KEDA counts the pods (step 6)</text>
-<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Requests / 4, rounded up. Never less than 1 pod, never more than 6.</text>
-<rect x="40" y="125" width="1120" height="88" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="68" y="177" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">3 requests</text>
-<text x="270" y="177" font-size="20" font-weight="400" fill="#475569" text-anchor="start">3 / 4 = 0.75</text>
-<path d="M430 169H496" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
-<text x="520" y="177" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">1 pod</text>
-<rect x="640" y="150" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="688" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="736" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="784" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="832" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="880" y="150" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="1136" y="176" font-size="17" font-weight="400" fill="#475569" text-anchor="end">rounded up</text>
-<rect x="40" y="230" width="1120" height="88" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="68" y="282" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">10 requests</text>
-<text x="270" y="282" font-size="20" font-weight="400" fill="#475569" text-anchor="start">10 / 4 = 2.5</text>
-<path d="M430 274H496" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
-<text x="520" y="282" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">3 pods</text>
-<rect x="640" y="255" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="688" y="255" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="736" y="255" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="784" y="255" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="832" y="255" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<rect x="880" y="255" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="1136" y="281" font-size="17" font-weight="400" fill="#475569" text-anchor="end">rounded up</text>
-<rect x="40" y="335" width="1120" height="88" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-<text x="68" y="387" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">20 requests</text>
-<text x="270" y="387" font-size="20" font-weight="400" fill="#475569" text-anchor="start">20 / 4 = 5</text>
-<path d="M430 379H496" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
-<text x="520" y="387" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">5 pods</text>
-<rect x="640" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="688" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="736" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="784" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="832" y="360" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="880" y="360" width="38" height="38" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="7 5"/>
-<text x="1136" y="386" font-size="17" font-weight="400" fill="#475569" text-anchor="end">exact</text>
-<rect x="40" y="440" width="1120" height="88" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-<text x="68" y="492" font-size="22" font-weight="700" fill="#0f172a" text-anchor="start">40 requests</text>
-<text x="270" y="492" font-size="20" font-weight="400" fill="#475569" text-anchor="start">40 / 4 = 10</text>
-<path d="M430 484H496" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
-<text x="520" y="492" font-size="22" font-weight="700" fill="#92400e" text-anchor="start">6 pods</text>
-<rect x="640" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="688" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="736" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="784" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="832" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<rect x="880" y="465" width="38" height="38" rx="9" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
-<text x="1136" y="491" font-size="17" font-weight="400" fill="#92400e" text-anchor="end">stops at the maximum</text>
+<rect width="1400" height="800" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">How KEDA counts the pods (steps 6 to 8)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">Every row is an example. Each small box is a pod with 4 places.</text>
+<rect x="40" y="125" width="300" height="100" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="190.0" y="170.4" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Count</text>
+<text x="190.0" y="198.4" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">waiting + running</text>
+<circle cx="40" cy="125" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="40" y="131" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="393" y="125" width="300" height="100" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="543.0" y="170.4" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Divide by 4</text>
+<text x="543.0" y="198.4" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">one pod answers 4 at a time</text>
+<circle cx="393" cy="125" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="393" y="131" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="746" y="125" width="280" height="100" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="886.0" y="170.4" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Round up</text>
+<text x="886.0" y="198.4" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">there is no half pod</text>
+<circle cx="746" cy="125" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="746" y="131" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="1080" y="125" width="280" height="100" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="1220.0" y="170.4" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">Check the limits</text>
+<text x="1220.0" y="198.4" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">1 pod to 6 pods</text>
+<circle cx="1080" cy="125" r="17" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+<text x="1080" y="131" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<path d="M340 175H389" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M693 175H742" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#violet)"/>
+<path d="M1026 175H1075" fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#violet)"/>
+<rect x="40" y="255" width="1320" height="88" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="64" y="293" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">0 requests</text>
+<text x="64" y="319" font-size="16" font-weight="600" fill="#92400e" text-anchor="start">never less than 1</text>
+<text x="225" y="305" font-size="17" font-weight="400" fill="#475569" text-anchor="start">nobody is here</text>
+<text x="543" y="307" font-size="20" font-weight="600" fill="#334155" text-anchor="middle">0 / 4 = 0</text>
+<text x="790" y="307" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">0</text>
+<path d="M820 299H866" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="885" y="275" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="895.0" cy="299" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="907.0" cy="299" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="919.0" cy="299" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="931.0" cy="299" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="1336" y="307" font-size="22" font-weight="700" fill="#166534" text-anchor="end">1 pod</text>
+<rect x="40" y="353" width="1320" height="88" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="64" y="391" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">3 requests</text>
+<circle cx="225" cy="397" r="6" fill="#d97706"/>
+<circle cx="242" cy="397" r="6" fill="#d97706"/>
+<circle cx="259" cy="397" r="6" fill="#d97706"/>
+<text x="543" y="405" font-size="20" font-weight="600" fill="#334155" text-anchor="middle">3 / 4 = 0.75</text>
+<text x="790" y="405" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">1</text>
+<path d="M820 397H866" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="885" y="373" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="895.0" cy="397" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="907.0" cy="397" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="919.0" cy="397" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="931.0" cy="397" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="1336" y="405" font-size="22" font-weight="700" fill="#166534" text-anchor="end">1 pod</text>
+<rect x="40" y="451" width="1320" height="88" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="64" y="489" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">10 requests</text>
+<circle cx="225" cy="495" r="6" fill="#d97706"/>
+<circle cx="242" cy="495" r="6" fill="#d97706"/>
+<circle cx="259" cy="495" r="6" fill="#d97706"/>
+<circle cx="276" cy="495" r="6" fill="#d97706"/>
+<circle cx="293" cy="495" r="6" fill="#d97706"/>
+<circle cx="310" cy="495" r="6" fill="#d97706"/>
+<circle cx="327" cy="495" r="6" fill="#d97706"/>
+<circle cx="344" cy="495" r="6" fill="#d97706"/>
+<circle cx="361" cy="495" r="6" fill="#d97706"/>
+<circle cx="378" cy="495" r="6" fill="#d97706"/>
+<text x="543" y="503" font-size="20" font-weight="600" fill="#334155" text-anchor="middle">10 / 4 = 2.5</text>
+<text x="790" y="503" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">3</text>
+<path d="M820 495H866" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="885" y="471" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="895.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="907.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="919.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="931.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="947" y="471" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="957.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="969.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="981.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="993.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1009" y="471" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1019.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1031.0" cy="495" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1043.0" cy="495" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1055.0" cy="495" r="4.5" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+<text x="1336" y="503" font-size="22" font-weight="700" fill="#166534" text-anchor="end">3 pods</text>
+<rect x="40" y="549" width="1320" height="88" rx="14" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+<text x="64" y="587" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">20 requests</text>
+<text x="64" y="613" font-size="16" font-weight="600" fill="#1d4ed8" text-anchor="start">our test</text>
+<circle cx="225" cy="580" r="6" fill="#d97706"/>
+<circle cx="242" cy="580" r="6" fill="#d97706"/>
+<circle cx="259" cy="580" r="6" fill="#d97706"/>
+<circle cx="276" cy="580" r="6" fill="#d97706"/>
+<circle cx="293" cy="580" r="6" fill="#d97706"/>
+<circle cx="310" cy="580" r="6" fill="#d97706"/>
+<circle cx="327" cy="580" r="6" fill="#d97706"/>
+<circle cx="344" cy="580" r="6" fill="#d97706"/>
+<circle cx="361" cy="580" r="6" fill="#d97706"/>
+<circle cx="378" cy="580" r="6" fill="#d97706"/>
+<circle cx="225" cy="597" r="6" fill="#d97706"/>
+<circle cx="242" cy="597" r="6" fill="#d97706"/>
+<circle cx="259" cy="597" r="6" fill="#d97706"/>
+<circle cx="276" cy="597" r="6" fill="#d97706"/>
+<circle cx="293" cy="597" r="6" fill="#d97706"/>
+<circle cx="310" cy="597" r="6" fill="#d97706"/>
+<circle cx="327" cy="597" r="6" fill="#d97706"/>
+<circle cx="344" cy="597" r="6" fill="#d97706"/>
+<circle cx="361" cy="597" r="6" fill="#d97706"/>
+<circle cx="378" cy="597" r="6" fill="#d97706"/>
+<text x="543" y="601" font-size="20" font-weight="600" fill="#334155" text-anchor="middle">20 / 4 = 5</text>
+<text x="790" y="601" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">5</text>
+<path d="M820 593H866" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="885" y="569" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="895.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="907.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="919.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="931.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="947" y="569" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="957.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="969.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="981.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="993.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1009" y="569" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1019.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1031.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1043.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1055.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1071" y="569" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1081.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1093.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1105.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1117.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1133" y="569" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1143.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1155.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1167.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1179.0" cy="593" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="1336" y="601" font-size="22" font-weight="700" fill="#166534" text-anchor="end">5 pods</text>
+<rect x="40" y="647" width="1320" height="88" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+<text x="64" y="685" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start">40 requests</text>
+<text x="64" y="711" font-size="16" font-weight="600" fill="#92400e" text-anchor="start">never more than 6</text>
+<circle cx="225" cy="664" r="6" fill="#d97706"/>
+<circle cx="242" cy="664" r="6" fill="#d97706"/>
+<circle cx="259" cy="664" r="6" fill="#d97706"/>
+<circle cx="276" cy="664" r="6" fill="#d97706"/>
+<circle cx="293" cy="664" r="6" fill="#d97706"/>
+<circle cx="310" cy="664" r="6" fill="#d97706"/>
+<circle cx="327" cy="664" r="6" fill="#d97706"/>
+<circle cx="344" cy="664" r="6" fill="#d97706"/>
+<circle cx="361" cy="664" r="6" fill="#d97706"/>
+<circle cx="378" cy="664" r="6" fill="#d97706"/>
+<circle cx="225" cy="681" r="6" fill="#d97706"/>
+<circle cx="242" cy="681" r="6" fill="#d97706"/>
+<circle cx="259" cy="681" r="6" fill="#d97706"/>
+<circle cx="276" cy="681" r="6" fill="#d97706"/>
+<circle cx="293" cy="681" r="6" fill="#d97706"/>
+<circle cx="310" cy="681" r="6" fill="#d97706"/>
+<circle cx="327" cy="681" r="6" fill="#d97706"/>
+<circle cx="344" cy="681" r="6" fill="#d97706"/>
+<circle cx="361" cy="681" r="6" fill="#d97706"/>
+<circle cx="378" cy="681" r="6" fill="#d97706"/>
+<circle cx="225" cy="698" r="6" fill="#d97706"/>
+<circle cx="242" cy="698" r="6" fill="#d97706"/>
+<circle cx="259" cy="698" r="6" fill="#d97706"/>
+<circle cx="276" cy="698" r="6" fill="#d97706"/>
+<circle cx="293" cy="698" r="6" fill="#d97706"/>
+<circle cx="310" cy="698" r="6" fill="#d97706"/>
+<circle cx="327" cy="698" r="6" fill="#d97706"/>
+<circle cx="344" cy="698" r="6" fill="#d97706"/>
+<circle cx="361" cy="698" r="6" fill="#d97706"/>
+<circle cx="378" cy="698" r="6" fill="#d97706"/>
+<circle cx="225" cy="715" r="6" fill="#d97706"/>
+<circle cx="242" cy="715" r="6" fill="#d97706"/>
+<circle cx="259" cy="715" r="6" fill="#d97706"/>
+<circle cx="276" cy="715" r="6" fill="#d97706"/>
+<circle cx="293" cy="715" r="6" fill="#d97706"/>
+<circle cx="310" cy="715" r="6" fill="#d97706"/>
+<circle cx="327" cy="715" r="6" fill="#d97706"/>
+<circle cx="344" cy="715" r="6" fill="#d97706"/>
+<circle cx="361" cy="715" r="6" fill="#d97706"/>
+<circle cx="378" cy="715" r="6" fill="#d97706"/>
+<text x="543" y="699" font-size="20" font-weight="600" fill="#334155" text-anchor="middle">40 / 4 = 10</text>
+<text x="790" y="699" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">10</text>
+<path d="M820 691H866" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="885" y="667" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="895.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="907.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="919.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="931.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="947" y="667" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="957.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="969.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="981.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="993.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1009" y="667" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1019.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1031.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1043.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1055.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1071" y="667" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1081.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1093.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1105.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1117.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1133" y="667" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1143.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1155.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1167.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1179.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<rect x="1195" y="667" width="56" height="48" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1205.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1217.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1229.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1241.0" cy="691" r="4.5" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<text x="1336" y="699" font-size="22" font-weight="700" fill="#166534" text-anchor="end">6 pods</text>
+<text x="40" y="773" font-size="18" font-weight="400" fill="#334155" text-anchor="start">40 requests: 6 pods answer 24, and the other 16 wait.   Step 6: Prometheus once counted 24 requests, so 24 / 4 = 6 pods.</text>
 </svg>

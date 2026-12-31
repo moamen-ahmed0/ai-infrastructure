@@ -1,0 +1,20 @@
+# Same rule as scale-on-requests.yaml (about 4 requests per pod), but the numbers come from the router:
+# waiting in the router + already sent to a pod. "or vector(0)" means: no number yet = 0
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: scale-on-router
+spec:
+  scaleTargetRef: {name: model-server}
+  minReplicaCount: 1
+  maxReplicaCount: 6
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown: {stabilizationWindowSeconds: 60}
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://monitoring-kube-prometheus-prometheus.monitoring:9090
+        query: (sum(llm_d_epp_flow_control_queue_size) or vector(0)) + (sum(llm_d_epp_request_running) or vector(0))
+        threshold: "4"
