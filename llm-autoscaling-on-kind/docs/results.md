@@ -75,7 +75,8 @@ From Grafana and Prometheus, during the test:
 
 - **Much better:** 3.3 times more questions answered, and answers came 3.6 times faster on average.
 - **Why 6 pods and not 5?** Prometheus reads each pod at a slightly different moment. A user who finishes on one pod and asks again on another can be counted twice. It once counted 24 requests from 20 users, and 24 / 4 = 6.
-- **The slowest answer didn't get better:** the first 16 users were already in line on the first pod, and new pods can't help them.
+- **The slowest answer didn't get better:** for their first question, 16 users were already in line on the first pod, and new pods can't help them.
+- **Why was the average so much better, then?** Users are stuck only once. For every next question, the Service picks any pod, old or new, so most of them are fast.
 - **Some users still waited while other pods had room:** a plain Service picks a pod at random. It doesn't look for a free one.
 
 Raw output: [step6-requests-195354.txt](../results/step6-requests-195354.txt)

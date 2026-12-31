@@ -36,6 +36,11 @@ A new pod gets no requests until its model is loaded, so users keep waiting. The
 
 ## 6. Where the line is (steps 6 and 8)
 
-With a plain Service, the line is inside the first pod, so those users are stuck there. With the router, the line is in front of all the pods, so the new pods can take the next users right away.
+With a plain Service:
+
+- **First question:** there is only one pod, so all 20 users wait in its line. New pods can't help them.
+- **Next questions:** the Service picks any pod, old or new, at random. So most of them are fast.
+
+With the router, the line is in front of all the pods, so the new pods can take the next users right away.
 
 ![Where the line is](images/router-line.svg)

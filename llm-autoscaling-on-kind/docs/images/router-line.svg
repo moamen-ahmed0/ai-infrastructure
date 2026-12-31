@@ -94,8 +94,8 @@
 <circle cx="611.0" cy="620" r="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
 <circle cx="627.0" cy="620" r="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
 <circle cx="643.0" cy="620" r="6" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-<text x="571" y="682" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">free, but they get</text>
-<text x="571" y="703" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">only new requests</text>
+<text x="571" y="682" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">free: they get only</text>
+<text x="571" y="703" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">the next questions</text>
 <rect x="64" y="735" width="602" height="44" rx="22" fill="#64748b" stroke="none" stroke-width="2"/>
 <text x="365.0" y="764" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">New pods can't help the users already in line</text>
 <text x="365" y="812" font-size="18" font-weight="600" fill="#334155" text-anchor="middle">Slowest answer: 16.3 s</text>
