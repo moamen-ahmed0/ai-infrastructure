@@ -8,13 +8,17 @@ CA=$(mktemp)
 trap 'rm -f "$CA"' EXIT
 umask 077   # only you can read the file
 
-# The address and the certificate of the cluster, from your own kubeconfig
+# 1. Read the address of the cluster and its certificate from your own kubeconfig.
+#    The certificate proves that we are talking to the right cluster.
 SERVER=$(kubectl config view --minify --raw -o jsonpath='{.clusters[0].cluster.server}')
 kubectl config view --minify --raw -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' | base64 --decode > "$CA"
 
-# The token of the read-only user
+# 2. Ask Kubernetes for a token for mcp-reader.
+#    The token proves who the user is.
 TOKEN=$(kubectl create token mcp-reader -n llm-app --duration=24h)
 
+# 3. Write the address, the certificate and the token into one file.
+#    Your own kubeconfig doesn't change.
 rm -f "$FILE"
 {
   kubectl config --kubeconfig="$FILE" set-cluster kind --server="$SERVER" --certificate-authority="$CA" --embed-certs=true

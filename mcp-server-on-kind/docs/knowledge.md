@@ -65,6 +65,12 @@ Like a visitor card in an office: it opens the door to the meeting room, but not
 
 If it isn't in the list, the answer is `Forbidden`, no matter who asks or how.
 
+**How `scripts/make-kubeconfig.sh` makes the file:**
+
+1. It reads the **address** of the cluster and its **certificate** from your own kubeconfig. The certificate proves that we are talking to the right cluster.
+2. It asks Kubernetes for a **token** for `mcp-reader`, with `kubectl create token`. It works for 24 hours.
+3. It writes the address, the certificate and the token into one file: `reader.kubeconfig`. Your own kubeconfig doesn't change.
+
 ## Is it really read-only?
 
 - **Lock 1, the tools:** there is no tool that changes something.
