@@ -1,6 +1,6 @@
 # AI Infrastructure
 
-Hands-on projects for learning how LLMs are served: GPUs, KV cache, batching, routing and Kubernetes.
+Hands-on projects for learning how LLMs are served: KV cache, batching, routing, autoscaling, Kubernetes and MCP.
 
 ## Projects
 

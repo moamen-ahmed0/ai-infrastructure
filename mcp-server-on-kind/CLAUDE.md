@@ -12,7 +12,7 @@ When the owner asks a question about the cluster (for example "why is the line g
 
 ## Setup
 
-- Mac with Docker Desktop, kind, kubectl, helm and uv. No GPU.
+- Mac with Docker Desktop, kind, kubectl, helm and uv. No NVIDIA GPU, and kind can't use the Mac's Apple GPU.
 - kind cluster `mcp-server`. The app runs in the namespace `llm-app`, Prometheus in `monitoring`.
 - `server.py` runs on the Mac over stdio. It uses `reader.kubeconfig` (made by a script, never pushed) and Prometheus on `localhost:9090`.
 - In step 10 the same file runs as a pod, over HTTP, with the key of its ServiceAccount.
