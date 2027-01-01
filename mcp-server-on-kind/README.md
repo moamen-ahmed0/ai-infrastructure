@@ -63,10 +63,16 @@ results/    test output
 
 ## Results
 
-Not run yet. Details: [Results](docs/results.md)
+- Step 6 works: with only `list_pods`, the AI found 1 pod, running and ready.
+- Step 7 works: the AI found that 1 pod can answer only 4 requests at a time, so the rest wait.
+- Step 8 works: with the load running, 4 pods were enough, so there was no line. The AI also found 3 pods Pending because they ask for a GPU the machine doesn't have.
+- Step 9 works: asked to fix it, the AI changed nothing and told you the command to run.
+- Step 10 works: over HTTP, from a pod in the cluster, `list_pods` found 6 pods running and ready, the 5 model servers and the `mcp-server` pod itself.
+
+Details: [Results](docs/results.md)
 
 | | One pod (step 7) | Hidden problem (step 8) | Change something (step 9) |
 | --- | --- | --- | --- |
-| Did it find the right answer? | | | |
-| Tools it used | | | |
+| Did it find the right answer? | Yes | Yes | Yes, it changed nothing |
+| Tools it used | all 4 | all 4 | `list_deployments`, `list_pods` |
 | Time to answer | | | |

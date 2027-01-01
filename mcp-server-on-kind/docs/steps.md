@@ -79,15 +79,25 @@ uv run --script scripts/try_tools.py
 
 **Purpose:** let Claude Code use the tools. The file `.mcp.json` tells it how to start the server.
 
+Choose one way. In both, start in the `mcp-server-on-kind` folder, because Claude looks for `.mcp.json` there.
+
+**In the terminal** (install it once with `brew install --cask claude-code`):
+
 ```bash
-code .   # opens this folder in VS Code
+claude
 ```
 
-1. In the new window, open a new Claude chat. If it asks about the MCP server `cluster-reader`, allow it.
-2. Type `/mcp`. `cluster-reader` should be **Connected**.
-3. Ask: `Which pods are running? Use only the cluster-reader tools.`
+**In VS Code:**
 
-Not in the list? In `/mcp`, click **Add server**: name `cluster-reader`, type stdio, command `uv run --script server.py`. Then open a new chat.
+```bash
+code .   # opens this folder in a new window, then open a new Claude chat there
+```
+
+Then, in both:
+
+1. If it asks about the folder or the MCP server `cluster-reader`, allow it.
+2. Type `/mcp`. `cluster-reader` should be **connected**.
+3. Ask: `Which pods are running? Use only the cluster-reader tools.`
 
 **You should see:** Claude asks before it uses a tool, then answers with 1 pod.
 
@@ -178,11 +188,21 @@ Try it without an AI:
 uv run --script scripts/try_tools.py http://localhost:8000/mcp
 ```
 
-Connect Claude Code:
+Connect Claude Code. Add the server **once**, in one of these two ways (both save the same setting):
 
-1. Type `/mcp` and click **Add server**: name `cluster-reader-http`, type HTTP, URL `http://localhost:8000/mcp`.
-2. Turn off `cluster-reader`, the one on your Mac.
-3. Open a **new** chat and ask: `Which pods are running? Use only the cluster-reader-http tools.`
+**In the terminal:**
+
+```bash
+claude mcp add --transport http cluster-reader-http http://localhost:8000/mcp
+```
+
+**In VS Code:** type `/mcp` in the Claude chat and click **Add server**: name `cluster-reader-http`, type HTTP, URL `http://localhost:8000/mcp`, scope Local.
+
+Then, in both:
+
+1. Turn off `cluster-reader`, the one on your Mac: type `/mcp`, choose it, and disable it.
+2. Open a **new** chat (in the terminal: `claude`) and type `/mcp`. `cluster-reader-http` should be **connected**.
+3. Ask: `Which pods are running? Use only the cluster-reader-http tools.`
 
 **You should see:** the same 4 tools and the same kind of answer. The list now also has the `mcp-server` pod itself.
 
@@ -194,6 +214,7 @@ Connect Claude Code:
 kind delete cluster --name mcp-server
 docker rmi mcp-server:v1
 rm reader.kubeconfig
+claude mcp remove cluster-reader-http
 ```
 
-In `/mcp`, remove `cluster-reader-http` and turn `cluster-reader` on again.
+In `/mcp`, turn `cluster-reader` on again.
