@@ -49,7 +49,7 @@ kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 909
 
 ```bash
 kubectl apply -f k8s/read-only.yaml
-scripts/make-kubeconfig.sh   # its key, works for 24 hours
+scripts/make-kubeconfig.sh   # its token, works for 24 hours
 ```
 
 Check it:
@@ -138,7 +138,7 @@ Fix it. Use only the cluster-reader tools.
 
 **You should see:** it can't, because it has no tool for that. It can only tell you what to do.
 
-If it wants to run a `kubectl` command in the terminal, say **no**. The terminal uses **your** key, and that one can change everything.
+If it wants to run a `kubectl` command in the terminal, say **no**. The terminal uses **your** admin access, and that can change everything.
 
 Now fix it yourself, and start the users again:
 

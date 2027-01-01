@@ -52,7 +52,7 @@ def tool(function):
 def cluster():
     """Connect to Kubernetes as the read-only user."""
     if IN_CLUSTER:
-        config.load_incluster_config()  # the key that Kubernetes gives to the pod
+        config.load_incluster_config()  # the token that Kubernetes gives to the pod
         return client.ApiClient()
     return config.new_client_from_config(KUBECONFIG)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Makes reader.kubeconfig: a key for the read-only user (mcp-reader).
+# Makes reader.kubeconfig: a file with a token for the read-only user (mcp-reader).
 # It works for 24 hours. After that, run this script again.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -12,7 +12,7 @@ umask 077   # only you can read the file
 SERVER=$(kubectl config view --minify --raw -o jsonpath='{.clusters[0].cluster.server}')
 kubectl config view --minify --raw -o jsonpath='{.clusters[0].cluster.certificate-authority-data}' | base64 --decode > "$CA"
 
-# The key of the read-only user
+# The token of the read-only user
 TOKEN=$(kubectl create token mcp-reader -n llm-app --duration=24h)
 
 rm -f "$FILE"

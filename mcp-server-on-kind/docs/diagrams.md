@@ -14,7 +14,7 @@ The AI doesn't see the cluster. It only sees the text that the tools send back. 
 
 ## 3. Why it can't change anything (steps 4 and 9)
 
-There are two locks: the server has no tool for changes, and Kubernetes refuses them. Your own terminal has another key, so keep the AI away from it in this test.
+There are two locks: the server has no tool for changes, and Kubernetes refuses them. Your own terminal has admin access, so keep the AI away from it in this test.
 
 ![Two locks](images/two-locks.svg)
 
@@ -32,6 +32,6 @@ We asked for 5 pods, but the new ones need a GPU, and the cluster has none. The 
 
 ## 6. On the Mac or in the cluster (step 10)
 
-The 4 tools and the read-only user stay the same. What changes: who starts the server, how Claude Code talks to it, and where its key comes from.
+The 4 tools and the read-only user stay the same. What changes: who starts the server, how Claude Code talks to it, and where its token comes from.
 
 ![On the Mac or in the cluster](images/where-it-runs.svg)

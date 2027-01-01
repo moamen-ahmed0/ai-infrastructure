@@ -11,9 +11,9 @@ Fill this in after the tests. Numbers: [results.md](results.md)
 ## Best practices
 
 - **Make it safe in the cluster, not in the prompt.** "Please don't delete anything" is only a wish. RBAC refuses it every time.
-- **Give the AI its own user.** Never give it your admin key.
+- **Give the AI its own user.** Never give it your admin access.
 - **Give only what it needs.** Ours can't read secrets, or other namespaces.
-- **Use keys that expire.** On the Mac, ours works for 24 hours. In the cluster, Kubernetes renews it. Never push a key to GitHub.
+- **Use tokens that expire.** On the Mac, ours works for 24 hours. In the cluster, Kubernetes renews it. Never push a token to GitHub.
 - **Few tools, with clear descriptions.** The AI chooses a tool by reading its description.
 - **Short answers from the tools.** Send the 12 values it needs, not thousands of lines.
 - **Say what went wrong.** "Is the port-forward running?" helps you and the AI more than "error".

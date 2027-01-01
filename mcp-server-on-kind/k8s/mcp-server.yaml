@@ -12,7 +12,7 @@ spec:
     metadata:
       labels: {app: mcp-server}
     spec:
-      serviceAccountName: mcp-reader      # the read-only user of step 4. Kubernetes gives its key to the pod
+      serviceAccountName: mcp-reader      # the read-only user of step 4. Kubernetes gives its token to the pod
       containers:
         - name: mcp-server
           image: mcp-server:v1            # built on the Mac, loaded with "kind load"

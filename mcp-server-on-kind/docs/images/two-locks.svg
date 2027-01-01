@@ -56,10 +56,10 @@
 <rect x="25" y="660" width="1350" height="135" rx="18" fill="#fffbeb" stroke="#fde68a" stroke-width="2"/>
 <rect x="40" y="677" width="290" height="101" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
 <text x="185.0" y="722.2" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">The terminal</text>
-<text x="185.0" y="750.2" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">kubectl, with your own key</text>
+<text x="185.0" y="750.2" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">kubectl, with admin access</text>
 <path d="M330 727H1046" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
 <rect x="500" y="701" width="380" height="52" rx="26" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-<text x="690" y="733" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">no lock: your key can do everything</text>
+<text x="690" y="733" font-size="18" font-weight="700" fill="#92400e" text-anchor="middle">no lock: admin can do everything</text>
 <rect x="1050" y="677" width="310" height="101" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
 <text x="1205.0" y="722.2" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">It would work!</text>
 <text x="1205.0" y="750.2" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">so say no when it asks</text>

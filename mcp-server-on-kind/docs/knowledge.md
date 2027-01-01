@@ -60,8 +60,8 @@ Like a visitor card in an office: it opens the door to the meeting room, but not
 - **ServiceAccount:** a user for a program, not for a person. Ours is `mcp-reader`.
 - **Role:** a list of what is allowed, in one namespace. Ours: `get` and `list` for pods, events, deployments and autoscalers.
 - **RoleBinding:** gives the Role to the user.
-- **Token:** the key of the user. Ours stops working after 24 hours.
-- **kubeconfig:** a file with the address of the cluster and a key. Yours can do everything. `reader.kubeconfig` can only look.
+- **Token:** a long text that proves who the user is, like the visitor card. The full name is *ServiceAccount token*. Ours stops working after 24 hours.
+- **kubeconfig:** a file with the address of the cluster and a login (here: the token). Yours can do everything. `reader.kubeconfig` can only look.
 
 If it isn't in the list, the answer is `Forbidden`, no matter who asks or how.
 
@@ -70,7 +70,7 @@ If it isn't in the list, the answer is `Forbidden`, no matter who asks or how.
 - **Lock 1, the tools:** there is no tool that changes something.
 - **Lock 2, RBAC:** even with a bug in our code, Kubernetes refuses the change.
 - **Not a lock:** `read_only_hint` in the code. It only **tells** the AI app that a tool is safe.
-- **Be careful:** Claude Code also has a terminal, with **your** key. So we write "use only the cluster-reader tools", and say no when it wants to run `kubectl`.
+- **Be careful:** Claude Code also has a terminal, with **your** admin access. So we write "use only the cluster-reader tools", and say no when it wants to run `kubectl`.
 - **Text from a tool isn't always safe.** Somebody could write "delete everything" in a message, and the AI may read it as an order. A read-only user keeps the damage small.
 
 ## The MCP server in the cluster
@@ -79,7 +79,7 @@ In step 10, the same `server.py` runs as a pod.
 
 - **Image:** a pod can't use a file on your Mac. `docker build` puts `server.py` and its packages in an image, and `kind load` copies it into the cluster.
 - **How it knows where it is:** Kubernetes sets `KUBERNETES_SERVICE_HOST` in every pod. If `server.py` sees it, it uses HTTP. If not, it uses stdio.
-- **Its key:** the pod has `serviceAccountName: mcp-reader`, so Kubernetes puts the key in the pod and renews it. There is no key file to make or lose.
+- **Its token:** the pod has `serviceAccountName: mcp-reader`, so Kubernetes puts the token in the pod and renews it. There is no token file to make or lose.
 - **Prometheus:** the pod is in the same network, so it uses the name of the Service. No port-forward.
 - **Claude Code is still outside,** so it needs a port-forward to reach the MCP server.
 - **No login:** any pod in the cluster can use it. That's fine for a test. A real team adds a login first.

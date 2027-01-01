@@ -1,2 +1,2 @@
-# The key of the read-only user. Never push it.
+# The token of the read-only user is in this file. Never push it.
 reader.kubeconfig
