@@ -6,7 +6,14 @@ A small MCP server with 4 tools. An AI assistant uses them to look at Prometheus
 
 ## What we learned
 
-Fill this in after the tests. Numbers: [results.md](results.md)
+1. **The AI found the real reason (step 7).** It used all 4 tools: 1 pod was full with 4 requests, 7 were waiting, and there was no autoscaler.
+2. **It didn't just believe the question (step 8).** We asked "why is the line growing?", and it said there is no line, because 4 pods share the work.
+3. **Good numbers can hide a problem (step 8).** Nobody waited, but 3 new pods were Pending: no GPU. Only the pods and the events showed it.
+4. **Kubernetes keeps old pods during an update.** 4 old pods kept working while the new ones couldn't start, so the users noticed nothing.
+5. **Read-only worked (step 9).** We asked it to fix the problem. It changed nothing and gave us the right command. We ran it, and got 5 ready pods and no line.
+6. **The same server works in both places (step 10).** In the cluster, only the connection and the token are different.
+
+Numbers: [results.md](results.md)
 
 ## Best practices
 
@@ -24,8 +31,10 @@ Fill this in after the tests. Numbers: [results.md](results.md)
 - There are ready MCP servers for [Kubernetes](https://github.com/containers/kubernetes-mcp-server) and [Grafana](https://github.com/grafana/mcp-grafana) (it can also ask Prometheus). Both have a read-only setting.
 - A team usually runs one MCP server inside the cluster, over HTTP with a login. In step 10 we do the same, but without the login.
 
-## What we don't test
+## What we didn't test
 
+- **All 4 tools over HTTP.** In step 10 we asked one question, and it used only `list_pods`.
+- **How long an answer takes.**
 - **A login for the MCP server.** In step 10, any pod in the cluster can use it.
 - **Prometheus has no read-only user here.** Our tool only asks questions, but it can see the numbers of all namespaces.
 - **A real problem in production** is harder: more pods, more noise, and more than one cause.

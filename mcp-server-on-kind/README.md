@@ -1,6 +1,6 @@
 # Read-only MCP server on kind
 
-**Status:** Ready to run
+**Status:** Done
 
 Give an AI assistant 4 small tools to look at Prometheus and the cluster, then ask it: "why is the line growing?" It runs on a Mac with simulated GPUs.
 
@@ -16,17 +16,17 @@ A small **MCP server**: a program that gives the AI tools that only look. The cl
 
 Commands: [Steps](docs/steps.md)
 
-- [ ] 1. Create the cluster
-- [ ] 2. Start one model server
-- [ ] 3. Install Prometheus
-- [ ] 4. Make a read-only user
-- [ ] 5. Try the MCP server without an AI
-- [ ] 6. Connect the AI assistant
-- [ ] 7. Ask: "why is the line growing?"
-- [ ] 8. Ask again, with a hidden problem
-- [ ] 9. Ask it to change something
-- [ ] 10. Move the MCP server into the cluster
-- [ ] 11. Clean up
+- [x] 1. Create the cluster
+- [x] 2. Start one model server
+- [x] 3. Install Prometheus
+- [x] 4. Make a read-only user
+- [x] 5. Try the MCP server without an AI
+- [x] 6. Connect the AI assistant
+- [x] 7. Ask: "why is the line growing?"
+- [x] 8. Ask again, with a hidden problem
+- [x] 9. Ask it to change something
+- [x] 10. Move the MCP server into the cluster
+- [x] 11. Clean up
 
 ## Docs
 
@@ -34,7 +34,7 @@ Commands: [Steps](docs/steps.md)
 - [New knowledge](docs/knowledge.md): new tools and ideas (MCP, tools in Python, RBAC, events, running it in the cluster)
 - [Diagrams](docs/diagrams.md): how it works, in pictures
 - [Results](docs/results.md): full results of every test
-- [Summary](docs/summary.md): what we built, best practices
+- [Summary](docs/summary.md): what we built, what we learned, best practices
 
 From other projects: [Prometheus](../llm-autoscaling-on-kind/docs/knowledge.md#prometheus) · [the vLLM simulator, kind and Helm](../llm-d-on-kind/docs/knowledge.md)
 
@@ -75,4 +75,3 @@ Details: [Results](docs/results.md)
 | --- | --- | --- | --- |
 | Did it find the right answer? | Yes | Yes | Yes, it changed nothing |
 | Tools it used | all 4 | all 4 | `list_deployments`, `list_pods` |
-| Time to answer | | | |

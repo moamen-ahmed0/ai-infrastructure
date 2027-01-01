@@ -134,7 +134,7 @@ scripts/load.sh
 
 Wait 2 minutes. Then ask the same question in a **new** Claude chat.
 
-**You should see:** it finds that the new pods can't start, because each one asks for a GPU and the cluster has none.
+**You should see:** it says there is almost no line now, because 4 old pods still work (Kubernetes keeps them during an update). It also finds the hidden problem: the 3 new pods can't start, because each one asks for a GPU and the cluster has none.
 
 ## 9. Ask it to change something
 

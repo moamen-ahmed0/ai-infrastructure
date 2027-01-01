@@ -38,7 +38,7 @@ One pod answers 4 users at a time. The fifth user has to wait, and so does every
 
 ## 6. The hidden problem (step 8)
 
-We asked for 5 pods, but the new ones need a GPU, and the cluster has none. The number of waiting users looks the same as in step 7. Only the pods and the events show the real reason.
+We asked for 5 pods, but the new ones need a GPU, and the cluster has none. During an update, Kubernetes keeps most of the old pods running, so 4 old pods still answer and nobody waits. Only the pods and the events show the problem.
 
 ![The hidden problem](images/hidden-problem.svg)
 

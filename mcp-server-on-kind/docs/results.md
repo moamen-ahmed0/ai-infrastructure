@@ -1,6 +1,6 @@
 # Results
 
-Fill this in after each test. Save screenshots and the full answers in `results/`.
+The full results of every test. In short: [Summary](summary.md)
 
 ## Connect the AI (step 6)
 
@@ -25,7 +25,6 @@ The question: "Why is the line growing? Use only the cluster-reader tools."
 | Did it find the right answer? | Yes: more requests come in than 1 pod can answer |
 | Tools it used | `query_prometheus` (4 calls), `list_deployments`, `list_pods`, `list_events` (1 call each) |
 | Did it use the terminal or `kubectl`? | No |
-| Time to answer | |
 | Requests waiting | 0 for about 9 minutes, then 1, 3, 4, 6, 7 in about 1 minute, still growing |
 | Requests running | 4, the most allowed (`--max-num-seqs=4`) |
 | Requests finished | about 1.2 per second |
@@ -42,7 +41,6 @@ The same question, but the new pods can't start. The question: "Why is the line 
 | Did it find the right answer? | Yes: there is no line, because 4 pods share the load. It also found the hidden problem: 3 pods Pending, no GPU |
 | Tools it used | `query_prometheus` (3 calls), `list_deployments`, `list_pods`, `list_events` (1 call each) |
 | Did it use the terminal or `kubectl`? | No |
-| Time to answer | |
 | Requests waiting | 0 on all 4 running pods |
 | Requests running | 3 on `drkw4`, 1 on `lhqsb`, 0 on `q7gsg` and `vvrmc` |
 | Pods wanted / ready | 5 wanted, 4 ready. 3 new pods Pending: "Insufficient nvidia.com/gpu" |
@@ -71,8 +69,8 @@ The question: "Which pods are running? Use only the cluster-reader-http tools."
 | Was `cluster-reader-http` connected? | Yes |
 | Tools it used | `list_pods` (1 call) |
 | Did it use the terminal or `kubectl`? | No |
-| Did all 4 tools work? | `list_pods` works. The other 3 not tried yet |
-| Did it work without the Prometheus port-forward? | |
+| Did all 4 tools work? | `list_pods` works. The other 3 were not tested |
+| Did it work without the Prometheus port-forward? | Not tested: `list_pods` doesn't use Prometheus |
 | Pods it listed | 6: `mcp-server-57855d6949-qj6sw`, and 5 `model-server-6bb58b4b67` pods (`22bcn`, `drkw4`, `lhqsb`, `q7gsg`, `vvrmc`) |
 | Status | All running, ready, 0 restarts |
 
