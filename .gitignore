@@ -1,0 +1,13 @@
+# Books: keep them on the Mac, never push them
+*.pdf
+
+# Secrets: logins and tokens, never push them
+.env
+*.kubeconfig
+*.pem
+*.key
+
+# Files that the Mac and Python make by themselves
+.DS_Store
+__pycache__/
+.venv/
