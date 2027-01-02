@@ -31,6 +31,24 @@ Numbers: [results.md](results.md)
 - There are ready MCP servers for [Kubernetes](https://github.com/containers/kubernetes-mcp-server) and [Grafana](https://github.com/grafana/mcp-grafana) (it can also ask Prometheus). Both have a read-only setting.
 - A team usually runs one MCP server inside the cluster, over HTTP with a login. In step 10 we do the same, but without the login.
 
+## For staging or production
+
+Our server is fine for a test on your Mac. For a real team, it needs 5 locks. We only have the first one:
+
+1. **Permissions:** read-only, one namespace, no secrets. We have this.
+2. **Login:** only the right people can use it, with the company login (OAuth) and HTTPS.
+3. **Network:** a **NetworkPolicy**, so only the gateway can reach the pod.
+4. **Data:** the AI sees only the namespaces it needs, also in Prometheus. Everything the tools return goes to the AI company, so never put passwords in a Deployment's `args`.
+5. **Logs:** save who used which tool, and when.
+
+The **gateway** is the front door of the cluster, such as [Envoy Gateway](https://gateway.envoyproxy.io). It does the HTTPS and checks the login, so `server.py` stays small:
+
+```
+Claude Code ──HTTPS──▶ gateway ──▶ mcp-server ──▶ Kubernetes, Prometheus
+```
+
+Also: read settings such as the namespace from environment variables, build and scan the image in CI, and run 2 pods. Try it in staging first. **No login yet? Then no public address.**
+
 ## What we didn't test
 
 - **All 4 tools over HTTP.** In step 10 we asked one question, and it used only `list_pods`.
