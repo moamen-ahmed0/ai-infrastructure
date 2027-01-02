@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1400" height="660" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">Batching (steps 7 and 8)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">For every word, the GPU reads the whole model once. It can use that for many users at the same time.</text>
+<rect x="40" y="120" width="650" height="410" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="154" font-size="20" font-weight="700" fill="#334155" text-anchor="start">Step 7: 4 at a time</text>
+<text x="666" y="154" font-size="17" font-weight="600" fill="#92400e" text-anchor="end">--max-num-seqs=4</text>
+<rect x="64" y="180" width="210" height="250" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#shadow)"/>
+<text x="169" y="212" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">In line</text>
+<circle cx="109" cy="245" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="149" cy="245" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="189" cy="245" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="229" cy="245" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="109" cy="283" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="149" cy="283" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="189" cy="283" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="229" cy="283" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="109" cy="321" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="149" cy="321" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="189" cy="321" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="229" cy="321" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="109" cy="359" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="149" cy="359" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="189" cy="359" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<circle cx="229" cy="359" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="2"/>
+<text x="169" y="412" font-size="17" font-weight="600" fill="#991b1b" text-anchor="middle">16 users wait</text>
+<path d="M274 305H326" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#amber)"/>
+<rect x="330" y="180" width="336" height="250" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="498" y="212" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">GPU, one trip</text>
+<circle cx="362" cy="255" r="12" fill="#d97706" stroke="#d97706" stroke-width="2"/>
+<circle cx="401" cy="255" r="12" fill="#d97706" stroke="#d97706" stroke-width="2"/>
+<circle cx="440" cy="255" r="12" fill="#d97706" stroke="#d97706" stroke-width="2"/>
+<circle cx="479" cy="255" r="12" fill="#d97706" stroke="#d97706" stroke-width="2"/>
+<circle cx="518" cy="255" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="557" cy="255" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="596" cy="255" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="635" cy="255" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="362" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="401" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="440" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="479" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="518" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="557" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="596" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="635" cy="293" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="362" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="401" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="440" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="479" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="518" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="557" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="596" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="635" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="362" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="401" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="440" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="479" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="518" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="557" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="596" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="635" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="498" y="412" font-size="17" font-weight="600" fill="#92400e" text-anchor="middle">4 seats used</text>
+<text x="365" y="480" font-size="19" font-weight="700" fill="#92400e" text-anchor="middle">Most of the GPU does nothing</text>
+<text x="365" y="508" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">Each user gets the words fast, but most users wait</text>
+<rect x="710" y="120" width="650" height="410" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="734" y="154" font-size="20" font-weight="700" fill="#334155" text-anchor="start">Step 8: 32 at a time</text>
+<text x="1336" y="154" font-size="17" font-weight="600" fill="#166534" text-anchor="end">--max-num-seqs=32</text>
+<rect x="734" y="180" width="210" height="250" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2" filter="url(#shadow)"/>
+<text x="839" y="212" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">In line</text>
+<text x="839" y="412" font-size="17" font-weight="600" fill="#166534" text-anchor="middle">nobody waits</text>
+<path d="M944 305H996" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#green)"/>
+<rect x="1000" y="180" width="336" height="250" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="1168" y="212" font-size="19" font-weight="700" fill="#0f172a" text-anchor="middle">GPU, one trip</text>
+<circle cx="1032" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1071" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1110" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1149" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1188" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1227" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1266" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1305" cy="255" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1032" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1071" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1110" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1149" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1188" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1227" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1266" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1305" cy="293" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1032" cy="331" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1071" cy="331" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1110" cy="331" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1149" cy="331" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1188" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1227" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1266" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1305" cy="331" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1032" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1071" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1110" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1149" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1188" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1227" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1266" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="1305" cy="369" r="12" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1168" y="412" font-size="17" font-weight="600" fill="#166534" text-anchor="middle">20 of 32 seats used</text>
+<text x="1035" y="480" font-size="19" font-weight="700" fill="#166534" text-anchor="middle">All 20 users share the GPU</text>
+<text x="1035" y="508" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">Each user gets the words a little slower, but nobody waits</text>
+<text x="365" y="0" font-size="17" font-weight="400" fill="#475569" text-anchor="middle"></text>
+<rect x="40" y="570" width="1320" height="44" rx="22" fill="#2563eb"/>
+<text x="700" y="599" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">Like a bus: the trip costs almost the same with 4 people or with 20, so fill the seats</text>
+</svg>

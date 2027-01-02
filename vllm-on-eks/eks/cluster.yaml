@@ -1,0 +1,23 @@
+# A small Kubernetes cluster on AWS with one GPU machine (step 3).
+# It costs money every hour until you delete it (step 11).
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: vllm
+  region: us-east-1
+  version: "1.35"
+
+vpc:
+  nat:
+    gateway: Disable          # we don't need it, and it costs money every hour
+
+managedNodeGroups:
+  - name: gpu
+    instanceTypes: [g4dn.xlarge]  # the cheapest one that fits: 1 NVIDIA T4 GPU, 16 GB of GPU memory
+    spot: true                # about half the price, but AWS can take the machine back
+    desiredCapacity: 1        # one machine, never more
+    minSize: 1
+    maxSize: 1
+    volumeSize: 80            # GB of disk, for the vLLM image and the model
+    volumeType: gp3
+    volumeThroughput: 250     # MB per second. A faster disk loads the model faster

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" width="1400" height="600" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1400" height="600" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">What is in the GPU memory (step 5)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">The model must fit, and the rest is for the notes of the chats. The sizes are estimates: vLLM shows the real ones.</text>
+<text x="40" y="145" font-size="21" font-weight="700" fill="#334155" text-anchor="start">NVIDIA T4: 16 GB</text>
+<rect x="40" y="165" width="305.25" height="130" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="192.625" y="222" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">The model</text>
+<text x="192.625" y="252" font-size="18" font-weight="400" fill="#5b21b6" text-anchor="middle">about 3.5 GB</text>
+<rect x="345.25" y="165" width="107.25" height="130" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+<rect x="452.5" y="165" width="767.2500000000001" height="130" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="836.125" y="222" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">KV cache</text>
+<text x="836.125" y="252" font-size="18" font-weight="400" fill="#166534" text-anchor="middle">about 9 GB</text>
+<rect x="1219.75" y="165" width="140.25" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="1289.875" y="222" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">free</text>
+<text x="1289.875" y="252" font-size="18" font-weight="400" fill="#92400e" text-anchor="middle">10%</text>
+<text x="398.875" y="325" font-size="16" font-weight="400" fill="#475569" text-anchor="middle">vLLM itself</text>
+<rect x="40" y="360" width="420" height="130" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="250.0" y="408.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Always there</text>
+<text x="250.0" y="434.0" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">1.7 billion numbers x 2 bytes.</text>
+<text x="250.0" y="458.0" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">Too big? Then the model can't start</text>
+<rect x="490" y="360" width="420" height="130" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+<text x="700.0" y="408.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Room for about 80,000 tokens</text>
+<text x="700.0" y="434.0" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">One short question here needs about 170.</text>
+<text x="700.0" y="458.0" font-size="17" font-weight="400" fill="#166534" text-anchor="middle">One very long chat: up to 8,192</text>
+<rect x="940" y="360" width="420" height="130" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="1150.0" y="408.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Kept free</text>
+<text x="1150.0" y="434.0" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">--gpu-memory-utilization=0.9</text>
+<text x="1150.0" y="458.0" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">means: use 90% of the memory</text>
+<rect x="40" y="520" width="1320" height="44" rx="22" fill="#2563eb"/>
+<text x="700" y="549" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A small model leaves a lot of room for chats. An 8B model wouldn't fit here</text>
+</svg>

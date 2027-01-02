@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 690" width="1400" height="690" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#0f172a">
+<defs><marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker><marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16a34a"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc2626"/></marker><marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d97706"/></marker><marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7c3aed"/></marker><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.10"/></filter></defs>
+<rect width="1400" height="690" fill="#ffffff"/>
+<text x="40" y="58" font-size="30" font-weight="700" fill="#0f172a" text-anchor="start">Three ways to start (steps 5, 8 and 9)</text>
+<text x="40" y="90" font-size="19" font-weight="400" fill="#475569" text-anchor="start">A real start has up to three parts. What is already on the machine doesn't need to be downloaded again.</text>
+<rect x="40" y="130" width="1320" height="130" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="190" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">First start</text>
+<text x="64" y="218" font-size="16" font-weight="400" fill="#475569" text-anchor="start">step 5: the machine is there, but empty</text>
+<rect x="380" y="155" width="270" height="80" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="515.0" y="201" font-size="17" font-weight="400" fill="#94a3b8" text-anchor="middle">not needed</text>
+<rect x="670" y="155" width="270" height="80" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="805.0" y="190.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Get the image</text>
+<text x="805.0" y="216.0" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">10 GB</text>
+<rect x="960" y="155" width="376" height="80" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="1148.0" y="190.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Load the model</text>
+<text x="1148.0" y="216.0" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">download 4 GB, copy to the GPU</text>
+<rect x="40" y="280" width="1320" height="130" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="340" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">Same machine again</text>
+<text x="64" y="368" font-size="16" font-weight="400" fill="#475569" text-anchor="start">step 8: image and model are on the disk</text>
+<rect x="380" y="305" width="270" height="80" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="515.0" y="351" font-size="17" font-weight="400" fill="#94a3b8" text-anchor="middle">not needed</text>
+<rect x="670" y="305" width="270" height="80" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="805.0" y="351" font-size="17" font-weight="400" fill="#94a3b8" text-anchor="middle">not needed</text>
+<rect x="960" y="305" width="376" height="80" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="1148.0" y="340.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Load the model</text>
+<text x="1148.0" y="366.0" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">only from the disk</text>
+<rect x="40" y="430" width="1320" height="130" rx="20" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="64" y="490" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start">New machine</text>
+<text x="64" y="518" font-size="16" font-weight="400" fill="#475569" text-anchor="start">step 9: the old machine is gone</text>
+<rect x="380" y="455" width="270" height="80" rx="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#shadow)"/>
+<text x="515.0" y="490.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Wait for a machine</text>
+<text x="515.0" y="516.0" font-size="17" font-weight="400" fill="#1d4ed8" text-anchor="middle">AWS starts it</text>
+<rect x="670" y="455" width="270" height="80" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" filter="url(#shadow)"/>
+<text x="805.0" y="490.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Get the image</text>
+<text x="805.0" y="516.0" font-size="17" font-weight="400" fill="#5b21b6" text-anchor="middle">10 GB</text>
+<rect x="960" y="455" width="376" height="80" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
+<text x="1148.0" y="490.0" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">Load the model</text>
+<text x="1148.0" y="516.0" font-size="17" font-weight="400" fill="#92400e" text-anchor="middle">download 4 GB, copy to the GPU</text>
+<rect x="40" y="600" width="1320" height="44" rx="22" fill="#2563eb"/>
+<text x="700" y="629" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A new machine takes the longest, so real teams keep a spare pod ready</text>
+</svg>

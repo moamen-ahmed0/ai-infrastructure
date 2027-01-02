@@ -1,0 +1,57 @@
+# One real vLLM server with a real model. It needs one GPU.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-server
+spec:
+  replicas: 1
+  strategy: {type: Recreate}              # there is only 1 GPU, so the old pod must stop first
+  progressDeadlineSeconds: 1800           # the first start is slow: wait up to 30 minutes
+  selector:
+    matchLabels: {app: model-server}
+  template:
+    metadata:
+      labels: {app: model-server}
+    spec:
+      containers:
+        - name: model-server
+          image: vllm/vllm-openai:v0.36.0
+          args:
+            - Qwen/Qwen3-1.7B             # a small model from Hugging Face (no login needed)
+            - --max-num-seqs=4            # requests answered at the same time (step 8 changes this line)
+            - --max-model-len=8192        # the longest chat, in tokens
+            - --dtype=half                # 2 bytes for each number, in the kind that the T4 GPU knows
+            - --gpu-memory-utilization=0.9  # vLLM can use 90% of the GPU memory
+            - --port=8000
+          env:
+            - {name: HF_HOME, value: /models}   # save the model here
+          ports:
+            - {name: http, containerPort: 8000}
+          startupProbe:                   # wait up to 30 minutes for the model to load
+            httpGet: {path: /health, port: http}
+            periodSeconds: 2
+            failureThreshold: 900
+          readinessProbe:                 # ready = it can answer
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: "2", memory: 10Gi}
+            limits: {nvidia.com/gpu: 1}   # one whole GPU
+          volumeMounts:
+            - {name: models, mountPath: /models}
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - name: models                    # a folder on the machine, so a new pod there finds the model
+          hostPath: {path: /var/lib/models, type: DirectoryOrCreate}
+        - name: shm                       # shared memory for vLLM's own processes
+          emptyDir: {medium: Memory, sizeLimit: 2Gi}
+---
+# Only inside the cluster: no LoadBalancer, so nobody on the internet can use it
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-server
+spec:
+  selector: {app: model-server}
+  ports:
+    - {name: http, port: 8000, targetPort: http}
