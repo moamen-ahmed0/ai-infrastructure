@@ -12,7 +12,7 @@
 <rect x="840" y="112" width="310" height="543" rx="20" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
 <text x="864" y="148" font-size="22" font-weight="700" fill="#1d4ed8" text-anchor="start">MCP server</text>
 <text x="864" y="174" font-size="17" font-weight="400" fill="#475569" text-anchor="start">server.py, offers the tools</text>
-<text x="1285" y="186" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">Your systems</text>
+<text x="1285" y="186" font-size="20" font-weight="700" fill="#334155" text-anchor="middle">External systems</text>
 <path d="M150 265H250" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#blue)"/>
 <path d="M254 305H154" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#green)"/>
 <circle cx="200" cy="265" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
@@ -52,10 +52,10 @@
 <text x="390" y="492" font-size="20" font-weight="700" fill="#0f172a" text-anchor="middle">MCP client</text>
 <text x="390" y="521" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">inside Claude Code,</text>
 <text x="390" y="545" font-size="17" font-weight="400" fill="#475569" text-anchor="middle">one for each server</text>
-<rect x="610" y="576" width="172" height="30" rx="15" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-<text x="696" y="597" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">stdio: steps 5 to 9</text>
-<rect x="610" y="612" width="172" height="30" rx="15" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-<text x="696" y="633" font-size="16" font-weight="700" fill="#5b21b6" text-anchor="middle">HTTP: step 10</text>
+<rect x="602" y="576" width="188" height="30" rx="15" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="696" y="596" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">stdio: steps 5 to 9</text>
+<rect x="602" y="612" width="188" height="30" rx="15" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="696" y="632" font-size="14" font-weight="700" fill="#5b21b6" text-anchor="middle">Streamable HTTP: step 10</text>
 <text x="864" y="215" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="start">MCP tools</text>
 <rect x="864" y="228" width="262" height="48" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2" filter="url(#shadow)"/>
 <text x="995" y="258" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">query_prometheus</text>

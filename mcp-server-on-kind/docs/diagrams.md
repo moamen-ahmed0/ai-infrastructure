@@ -10,9 +10,10 @@ You ask a question in Claude Code. It uses the tools of our MCP server, and the 
 
 - **MCP host:** the app you talk to. Here: Claude Code. The **model** (Claude) works inside it: it chooses a tool and writes the answer.
 - **MCP client:** the part of the host that talks to one server.
-- **MCP transport:** how the client and the server talk. stdio on your Mac (steps 5 to 9), HTTP in the cluster (step 10).
+- **MCP transport:** how the client and the server talk. stdio on your Mac (steps 5 to 9), Streamable HTTP in the cluster (step 10).
 - **MCP server:** the program that offers the tools. Here: `server.py`.
 - **MCP tools:** what the AI can ask for. Ours are 4, and they only look.
+- **External systems:** where the server gets its answers. Here: Prometheus and Kubernetes. They are not part of MCP.
 
 MCP servers can also offer **resources** (data to read) and **prompts** (ready questions). We don't use them.
 

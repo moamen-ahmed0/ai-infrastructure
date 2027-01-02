@@ -14,8 +14,10 @@ Like USB: one plug for every device. One MCP server works with every AI app that
 
 - **MCP host:** the AI app. Here: Claude Code.
 - **MCP client:** the part inside the app that talks to one server.
+- **MCP transport:** how the client and the server talk. Here: stdio or Streamable HTTP.
 - **MCP server:** a small program that offers tools. Here: `server.py`.
 - **MCP tool:** one thing the AI can ask for, such as "list the pods".
+- **External systems:** where the server gets its answers. Here: Prometheus and Kubernetes. They are not part of MCP, and they don't know about it. Some people call them *target systems*.
 
 **How it works:**
 
@@ -24,10 +26,10 @@ Like USB: one plug for every device. One MCP server works with every AI app that
 3. The server runs the tool and sends back text.
 4. The AI reads the text. Then it uses another tool, or answers you.
 
-**Two ways to connect:**
+**The two MCP transports:**
 
 - **stdio** (steps 5 to 9): the app starts the server on your computer. They talk through the program's input and output. No port, no login.
-- **HTTP** (step 10): the server runs somewhere else, and many people can use it. It needs a login. We skip the login, because our cluster is only on your Mac.
+- **Streamable HTTP** (step 10): the server runs somewhere else, and many people can use it. It needs a login. We skip the login, because our cluster is only on your Mac.
 
 **`.mcp.json`** tells Claude Code how to start the server. Claude Code looks for it in the folder that you open.
 
